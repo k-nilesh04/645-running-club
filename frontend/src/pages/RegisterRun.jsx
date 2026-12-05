@@ -52,7 +52,7 @@ export default function RegisterRun() {
   });
 
   return (
-    <section className="section min-h-[60vh]">
+    <section className="run-registration section min-h-[60vh]">
       {showSignupPrompt && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4">
           <div className="w-full max-w-md rounded-xl border border-white/10 bg-[#202420] p-6 shadow-2xl">
