@@ -10,6 +10,9 @@ import JoinClub from "./pages/JoinClub.jsx";
 import Auth from "./pages/Auth.jsx";
 import Profile from "./pages/Profile.jsx";
 import RegisterRun from "./pages/RegisterRun.jsx";
+import Runs from "./pages/Runs.jsx";
+import FAQPage from "./pages/FAQPage.jsx";
+import Legal from "./pages/Legal.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ChatbotWidget from "./components/chatbot/ChatbotWidget.jsx";
@@ -33,6 +36,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/members" element={<Members />} />
+          <Route path="/runs" element={<Runs />} />
+          <Route path="/faq" element={<FAQPage />} />
+          <Route path="/membership" element={<JoinClub />} />
+          <Route path="/terms" element={<Legal type="terms" />} />
+          <Route path="/privacy" element={<Legal type="privacy" />} />
           <Route path="/join" element={<JoinClub />} />
           <Route path="/auth" element={<Auth />} />
           <Route
