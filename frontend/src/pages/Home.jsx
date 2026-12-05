@@ -88,7 +88,7 @@ export default function Home() {
 
       <CommunityHighlights />
 
-      <section className="section !pt-4">
+      <section className="section !pt-4 !pb-8">
         <PhotoGallery />
         <div className="mt-8 flex flex-col gap-3 border-y border-[var(--club-line)] py-5 sm:flex-row sm:items-center sm:justify-between"><p className="max-w-xl text-sm leading-6 text-offwhite/65">The group is made in moments like these. Come make a few with us.</p><a href="https://instagram.com/645_runclub" target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-[.15em] text-primary transition hover:opacity-70">Find us on Instagram ↗</a></div>
       </section>

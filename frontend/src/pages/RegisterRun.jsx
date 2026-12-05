@@ -89,7 +89,7 @@ export default function RegisterRun() {
                 <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-offwhite/65">
                   <span><span className="mr-2 text-primary">◷</span>{formatDate(run.date)} · {run.startTime}</span>
                   {run.location?.name && <span><span className="mr-2 text-primary">⌖</span>{run.location.name}</span>}
-                  {run.distance && <span><span className="mr-2 text-primary">↗</span>{run.distance} km</span>}
+                  {run.distance && <span className="run-distance-value"><span className="mr-2 text-primary">↗</span><span>{run.distance}</span><span className="distance-unit">KM</span></span>}
                 </div>
               </div>
               <button onClick={() => handleRegister(run._id)} disabled={registering[run._id]} className={`min-w-36 rounded-lg px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${registeredRuns.has(run._id) ? "border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20" : "btn-primary"}`}>
