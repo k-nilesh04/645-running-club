@@ -9,7 +9,7 @@ export default function MemberCard({ member }) {
     .toUpperCase();
 
   return (
-    <article className="rounded-xl border border-white/10 bg-[#202420] p-5 transition-colors hover:border-primary/40">
+    <article className="member-editorial border-y border-[var(--club-line)] py-5 transition-colors hover:border-[var(--club-accent)]">
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">{initials || "645"}</div>
         <div className="min-w-0"><h3 className="truncate font-display font-semibold text-white">{member.name}</h3><p className="mt-1 text-xs text-offwhite/40">Member since {member.memberSince}</p></div>
