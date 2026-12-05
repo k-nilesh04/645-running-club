@@ -1055,3 +1055,54 @@ pre,code { max-width:100%; overflow-x:auto; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+
+/* Theme control and cross-theme surface refinements */
+.theme-toggle {
+  display:inline-flex; min-height:40px; align-items:center; justify-content:center; gap:.5rem;
+  padding:.45rem .7rem; border:1px solid var(--club-line); border-radius:2px;
+  background:var(--club-surface-raised); color:var(--club-text);
+  font-size:.72rem; font-weight:700; line-height:1; cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.theme-toggle:hover { border-color:var(--club-accent); color:var(--club-accent); }
+.theme-toggle svg { width:17px; height:17px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.theme-toggle__label { white-space:nowrap; }
+.theme-toggle--compact { width:42px; height:42px; padding:.5rem; }
+.theme-toggle--compact .theme-toggle__label { display:none; }
+html,body,#root,.site-header,.site-footer,.card,.mobile-menu,.run-chat__panel,
+input,select,textarea,.distance-card,.distance-editorial,.ritual-strip,.about-manifesto {
+  transition-property:background-color,border-color,color,box-shadow;
+  transition-duration:180ms;
+  transition-timing-function:ease;
+}
+.site-footer { padding-bottom:4.9rem; }
+.nav-location { color:var(--club-muted); }
+.hero-shell .hero-title { text-wrap:balance; }
+.hero-shell p,.about-page p { text-wrap:pretty; }
+.distance-editorial h3,.section-title,.about-title { text-wrap:balance; }
+.profile-page,.run-registration,.membership-page,.admin-dashboard { color:var(--club-text); }
+.profile-page .text-offwhite\/65,.run-registration .text-offwhite\/65,
+.membership-page .text-offwhite\/65,.admin-dashboard .text-offwhite\/65 { color:var(--club-muted)!important; }
+.profile-page [class*="bg-[#"],.run-registration [class*="bg-[#"],
+.membership-page [class*="bg-[#"] { background-color:var(--club-surface-raised)!important; }
+.profile-page [class*="border-white/"],.run-registration [class*="border-white/"],
+.membership-page [class*="border-white/"],.admin-dashboard [class*="border-white/"] { border-color:var(--club-line)!important; }
+.profile-page .text-white,.run-registration .text-white,.membership-page .text-white,
+.admin-dashboard .text-white { color:var(--club-text)!important; }
+.profile-page .bg-primary .text-white,.run-registration .bg-primary .text-white,
+.admin-dashboard .bg-primary .text-white,.membership-page .bg-primary .text-white { color:#fff8ee!important; }
+.auth-page-motion .auth-card-motion { color:#fff8ee!important; }
+.run-chat__launcher { color:#fff8ee!important; }
+@media(max-width:639px) {
+  .theme-toggle--compact { width:40px; height:40px; }
+  .site-footer { padding-bottom:5.5rem; }
+  .site-footer > div:last-child { padding-bottom:1.5rem; }
+  .hero-shell h1 { font-size:clamp(2.5rem,11vw,4rem); line-height:.98; letter-spacing:-.03em; }
+  .hero-title { overflow-wrap:normal; }
+  .section-title { line-height:1.04; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html,body,#root,.site-header,.site-footer,.card,.mobile-menu,.run-chat__panel,
+  input,select,textarea,.distance-card,.distance-editorial,.ritual-strip,.about-manifesto { transition:none!important; }
+}
