@@ -152,7 +152,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <section className="section min-h-screen">
+    <section className="admin-dashboard section min-h-screen">
       <div className="mx-auto max-w-6xl">
         <div className="mb-7 flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

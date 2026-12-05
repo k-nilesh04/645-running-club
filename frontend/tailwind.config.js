@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#A9E66E",
-        dark: "#07110D",
-        offwhite: "#F5F8F2",
-        accent: "#A9E66E",
-        forest: { DEFAULT: "#07110D", soft: "#0D1B14", light: "#13251A" },
-        cream: "#F5F8F2",
-        leaf: "#D0F2B0",
+        primary: "#E44F2B",
+        dark: "#F1EEE6",
+        offwhite: "#1D211D",
+        accent: "#E44F2B",
+        forest: { DEFAULT: "#1D211D", soft: "#252B26", light: "#343A33" },
+        cream: "#F1EEE6",
+        leaf: "#F5C0AD",
       },
       fontFamily: {
-        display: ["Poppins", "sans-serif"],
-        body: ["Inter", "sans-serif"],
+        display: ["Barlow Condensed", "sans-serif"],
+        body: ["DM Sans", "sans-serif"],
       },
     },
   },

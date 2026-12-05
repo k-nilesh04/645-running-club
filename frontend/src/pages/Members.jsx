@@ -6,26 +6,17 @@ export default function Members() {
 
   return (
     <section className="section min-h-[60vh]">
-      <div className="mb-10 flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">The people behind the miles</p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-white md:text-5xl">Our members<span className="text-primary">.</span></h1>
-          <p className="mt-3 text-sm text-offwhite/55">A community of runners, one Sunday at a time.</p>
-        </div>
-        <label className="w-full lg:max-w-xs">
-          <span className="mb-2 block text-xs text-offwhite/45">Find someone</span>
-          <input type="text" placeholder="Search by name..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-lg border border-white/15 bg-[#232323] px-4 py-3 text-sm text-white placeholder:text-offwhite/35 outline-none transition focus:border-primary" />
-        </label>
+      <div className="mb-12 grid gap-6 border-b border-[var(--club-line)] pb-8 lg:grid-cols-[1fr_.65fr] lg:items-end">
+        <div><p className="eyebrow">The people behind the miles</p><h1 className="mt-4 font-display text-5xl font-black uppercase leading-[.9] tracking-[-.06em] sm:text-7xl">The 645<br /><span className="text-primary">community.</span></h1></div>
+        <div><p className="max-w-lg text-sm leading-7 text-offwhite/65">A directory of runners, built around the people who make Sunday mornings worth getting up for.</p><label className="mt-6 block"><span className="sr-only">Search members</span><input type="search" value={search} onChange={(event)=>setSearch(event.target.value)} placeholder="Search by name…" className="w-full border border-[var(--club-line)] bg-transparent px-4 py-3 text-sm outline-none focus:border-primary" /></label></div>
       </div>
-
-      {!loading && <p className="mb-5 text-xs text-offwhite/40">{members.length} {members.length === 1 ? "member" : "members"}</p>}
-
-      {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-48 animate-pulse rounded-xl border border-white/10 bg-white/[0.03]" />)}</div>
-      ) : members.length === 0 ? (
-        <div className="border-y border-white/10 py-16 text-center"><p className="font-display text-xl font-semibold text-white">No members found</p><p className="mt-2 text-sm text-offwhite/45">Try another name.</p></div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">{members.map((member, index) => <MemberCard key={member._id} member={member} rank={index + 1} />)}</div>
+      {loading ? <p className="py-12 text-center text-sm text-offwhite/55">Loading members…</p> : members.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{members.map(member=><MemberCard key={member._id} member={member} />)}</div> : (
+        <div className="member-empty py-16 sm:py-24">
+          <p className="eyebrow">Directory update</p>
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">The best way to meet us is still in person.</h2>
+          <p className="mt-5 max-w-lg text-sm leading-7 text-offwhite/65">Verified public member profiles are not available from the current application API, so we are not displaying sample names or unverified running totals here.</p>
+          <p className="mt-6 font-display text-xl font-bold">Sunday · 6:15 AM · Dwarka Sector 19B Park</p>
+        </div>
       )}
     </section>
   );

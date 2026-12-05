@@ -615,3 +615,241 @@ iframe { display:block; }
   .auth-mascot { width: min(100%, 285px); height: 195px; flex-basis: 285px; border-radius: 28px; }
   .auth-mascot .auth-duo-art { max-height: 190px; }
 }
+
+
+/* 645 RUN CLUB — editorial identity system */
+:root {
+  color-scheme: light;
+  --club-bg: #f1eee6;
+  --club-surface: #e7e2d8;
+  --club-surface-raised: #faf8f2;
+  --club-accent: #e44f2b;
+  --club-accent-soft: #f5c0ad;
+  --club-green: #e44f2b;
+  --club-green-soft: #f5c0ad;
+  --club-ink: #1d211d;
+  --club-white: #1d211d;
+  --club-muted: #6e7069;
+  --club-line: rgba(29,33,29,.17);
+}
+html { background:var(--club-bg); color-scheme:light; }
+body { background:var(--club-bg); color:var(--club-ink); font-family:Inter, ui-sans-serif, system-ui, sans-serif; }
+::selection { color:#fff8ee; background:var(--club-accent); }
+:focus-visible { outline:2px solid var(--club-accent); outline-offset:4px; }
+@layer components {
+ .btn-primary { @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-display font-bold transition-all duration-200; background:var(--club-accent); color:#fff8ee; border:1px solid var(--club-accent); box-shadow:none; border-radius:2px; }
+ .btn-primary:hover { background:#c63d20; border-color:#c63d20; color:#fff; transform:translateY(-2px); box-shadow:none; }
+ .btn-outline { @apply inline-flex items-center justify-center gap-2 border px-6 py-3 font-display font-semibold transition-all duration-200; color:var(--club-ink); border-color:var(--club-line); background:transparent; border-radius:2px; }
+ .btn-outline:hover { color:var(--club-accent); border-color:var(--club-accent); background:transparent; }
+ .card { @apply p-6; background:var(--club-surface-raised); border:1px solid var(--club-line); border-radius:2px; box-shadow:none; }
+ .section { @apply mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-24; }
+ .section-title { @apply mb-2 font-display text-3xl font-black md:text-5xl; color:var(--club-ink); letter-spacing:-.055em; line-height:.98; text-transform:uppercase; }
+ .eyebrow { @apply text-[10px] font-bold uppercase tracking-[.22em]; color:var(--club-accent); }
+}
+.site-header { background:rgba(241,238,230,.95); border-color:var(--club-line); backdrop-filter:blur(14px); }
+.site-header-scrolled { background:rgba(241,238,230,.98); box-shadow:0 8px 24px rgba(29,33,29,.06); }
+.brand-mark { color:#fff8ee; background:var(--club-ink); box-shadow:none; }
+.site-header .font-display, .site-header .text-white { color:var(--club-ink); }
+.nav-link { color:#6e7069; border-radius:0; }
+.nav-link:hover { color:var(--club-accent); background:transparent; }
+.nav-link.is-active { color:var(--club-accent); background:transparent; box-shadow:inset 0 -2px 0 var(--club-accent); }
+.profile-avatar { border-radius:50%; border:1px solid var(--club-ink); color:var(--club-ink); background:transparent; }
+.mobile-menu-button { color:var(--club-ink); border:1px solid var(--club-line); background:transparent; border-radius:2px; }
+.mobile-menu { background:var(--club-bg); }
+.mobile-menu a { color:var(--club-ink)!important; border-color:var(--club-line)!important; }
+.site-footer { background:var(--club-ink); color:#f1eee6; border-color:var(--club-ink); }
+.site-footer .text-white, .site-footer .text-offwhite\/60 { color:#f1eee6!important; }
+.site-footer .text-primary { color:#f07855!important; }
+.footer-meet-card { border:1px solid rgba(241,238,230,.22); background:rgba(241,238,230,.06); }
+.hero-shell { background:#171c18; color:#fff8ee; }
+.hero-photo { background-image:url("/src/clubImage/a.png"); background-size:cover; background-position:center 42%; opacity:.86; filter:saturate(.82); }
+.hero-overlay { background:linear-gradient(90deg,rgba(13,18,15,.91) 0%,rgba(13,18,15,.68) 43%,rgba(13,18,15,.22) 100%),linear-gradient(0deg,rgba(13,18,15,.7),transparent 35%); }
+.hero-title { font-size:clamp(3.5rem,8.3vw,8.8rem); line-height:.83; letter-spacing:-.075em; }
+.hero-title-accent { color:#f07855; }
+.hero-period { color:#f07855; }
+.hero-plan-card { background:rgba(22,28,23,.72); border:1px solid rgba(255,248,238,.34); box-shadow:none; backdrop-filter:blur(10px); border-radius:2px; }
+.hero-secondary { display:inline-flex; align-items:center; gap:.65rem; border:1px solid rgba(255,248,238,.48); border-radius:2px; padding:.85rem 1.5rem; color:#fff8ee; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; transition:all .2s ease; background:transparent; }
+.hero-secondary:hover { border-color:#f07855; color:#f5a189; background:rgba(228,79,43,.08); transform:translateY(-2px); }
+.hero-bottomline { border-top:1px solid rgba(255,255,255,.25); }
+.bg-dark { background-color:var(--club-bg)!important; }
+.bg-\[\#171b18\], .bg-\[\#141714\], .bg-\[\#1b201c\], .bg-\[\#202420\], .bg-\[\#232323\], .bg-\[\#1f1f1f\] { background-color:var(--club-surface-raised)!important; }
+.text-white { color:var(--club-ink); }
+.text-offwhite\/65, .text-offwhite\/75, .text-offwhite\/60, .text-offwhite\/55 { color:#555950; }
+.text-offwhite\/50, .text-offwhite\/45, .text-offwhite\/40 { color:#73766e; }
+.text-primary { color:var(--club-accent)!important; }
+.bg-primary { background-color:var(--club-accent)!important; }
+.border-primary { border-color:var(--club-accent)!important; }
+input, select, textarea { accent-color:var(--club-accent); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-color:var(--club-line); background-color:var(--club-surface-raised); color:var(--club-ink); border-radius:2px; }
+input::placeholder, textarea::placeholder { color:#8b8c83; }
+.stats-panel { border:1px solid var(--club-line); background:var(--club-ink); color:#f1eee6; box-shadow:none; border-radius:2px; }
+.stats-panel .text-white { color:#f1eee6!important; }
+.stats-panel .text-offwhite\/40, .stats-panel .text-white\/50 { color:rgba(241,238,230,.58)!important; }
+.stats-panel .eyebrow { color:#f07855; }
+.stats-panel .border-\[\#a9e66e\]\/35 { border-color:rgba(240,120,85,.5); }
+.distance-section { background:#e8e3d9; }
+.distance-card { min-height:310px; border:1px solid var(--club-line); background:var(--club-bg); border-radius:2px; box-shadow:none; }
+.distance-card:hover { transform:translateY(-4px); border-color:var(--club-accent); box-shadow:none; }
+.distance-card-featured { background:var(--club-accent); border-color:var(--club-accent); }
+.distance-card-featured .text-white { color:#fff8ee!important; }
+.distance-card-featured .text-\[\#a9e66e\] { color:#fff8ee!important; }
+.value-card { border:0; border-top:1px solid var(--club-line); background:transparent; border-radius:0; }
+.value-card:hover { transform:translateY(-3px); border-color:var(--club-accent); }
+.benefits-panel { border:1px solid var(--club-ink); background:var(--club-ink); color:#f1eee6; border-radius:2px; }
+.benefits-panel .section-title { color:#f1eee6; }
+.benefits-panel .text-white, .benefits-panel .text-offwhite\/70 { color:#f1eee6!important; }
+.benefits-panel .text-\[\#b9ed89\] { color:#f07855!important; }
+.ritual-strip { background:#e7e2d8; }
+.ritual-item { border-right:1px solid var(--club-line); background:transparent; }
+.ritual-item:last-child { border-right:0; }
+section[id] { scroll-margin-top:6rem; }
+.photo-marquee-item { border:1px solid var(--club-line); border-radius:2px; }
+.photo-marquee-item figcaption span { color:#f07855; }
+.admin-dashboard, .admin-content { min-width:0; }
+@media(max-width:767px) {
+ .hero-shell .max-w-\[1440px\] { min-height:0; display:flex; flex-direction:column; align-items:stretch; gap:2.5rem; padding-top:5.5rem; padding-bottom:4.5rem; }
+ .hero-title { font-size:clamp(3.2rem,14vw,5rem); }
+ .hero-photo { background-position:59% center; }
+ .hero-overlay { background:linear-gradient(90deg,rgba(13,18,15,.88),rgba(13,18,15,.58)),linear-gradient(0deg,rgba(13,18,15,.7),transparent 50%); }
+ .hero-plan-card { max-width:100%; margin:0; }
+ .ritual-item { border-right:0; border-bottom:1px solid var(--club-line); }
+ .ritual-item:last-child { border-bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-shell *, .distance-card, .value-card { animation:none!important; transition:none!important; }
+}
+
+/* Final contrast pass: preserve dark feature surfaces while keeping editorial pages readable. */
+body { color:var(--club-ink); background:var(--club-bg); }
+.text-white { color:var(--club-ink); }
+.section .text-white { color:var(--club-ink); }
+.hero-shell .text-white, .site-footer .text-white, .stats-panel .text-white,
+.benefits-panel .text-white, .about-cover .text-white,
+.auth-page-motion .text-white { color:#fff8ee!important; }
+.hero-shell .hero-plan-card .text-white { color:#fff8ee!important; }
+.stats-panel .section-title { color:#fff8ee!important; }
+.benefits-panel .section-title { color:#fff8ee!important; }
+.site-footer .text-white { color:#f1eee6!important; }
+.site-footer .eyebrow { color:#f07855!important; }
+.site-footer .text-\[\#a9e66e\], .site-footer .text-\[\#b9ed89\] { color:#f07855!important; }
+.about-cover { position:relative; overflow:hidden; background:#1d211d; }
+.about-cover::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,20,17,.92),rgba(15,20,17,.55)),var(--about-image) center 45%/cover; opacity:.9; }
+.about-title { color:#fff8ee; font-size:clamp(3.5rem,8vw,8rem); line-height:.86; letter-spacing:-.075em; }
+.about-title span { color:#f07855; }
+.about-manifesto { background:#e7e2d8; border-block:1px solid var(--club-line); }
+.about-list-row { display:flex; align-items:baseline; gap:1.2rem; border-top:1px solid var(--club-line); padding:1rem 0; font-size:.875rem; color:var(--club-ink); }
+.about-list-row span { color:var(--club-accent); font:700 .72rem/1 "Barlow Condensed",sans-serif; letter-spacing:.12em; }
+.about-invite { border-block:1px solid var(--club-line); background:var(--club-surface); }
+.about-invite .section-title { color:var(--club-ink); }
+.ritual-strip { border-block:1px solid var(--club-line); }
+.ritual-item { border-right:1px solid var(--club-line); }
+.ritual-item:last-child { border-right:0; }
+.distance-editorial { border:1px solid var(--club-line); border-right:0; background:#e9e4da; color:var(--club-ink); transition:background .25s ease, transform .25s ease; }
+.distance-editorial:last-child { border-right:1px solid var(--club-line); }
+.distance-editorial:hover { position:relative; z-index:1; transform:translateY(-5px); }
+.distance-editorial .text-primary { color:var(--club-accent)!important; }
+.distance-middle { background:var(--club-accent); color:#fff8ee; }
+.distance-middle .text-primary { color:#fff8ee!important; }
+.distance-long { background:#d9dfd2; }
+.community-story .section-title { max-width:13ch; }
+.value-editorial { color:var(--club-ink); }
+.photo-gallery-section h2 { color:var(--club-ink); }
+.photo-gallery-section .text-white { color:var(--club-ink)!important; }
+.photo-gallery-section .text-\[\#a9e66e\] { color:var(--club-accent)!important; }
+.faq-list { width:100%; }
+.faq-trigger { min-height:64px; color:var(--club-ink); }
+.faq-trigger:hover { color:var(--club-accent); }
+.faq-symbol { color:var(--club-accent); }
+.final-invitation { background:var(--club-ink); color:#f1eee6; }
+.final-invitation .eyebrow, .final-invitation h2 span { color:#f07855; }
+.final-invitation h2 { color:#fff8ee; }
+.final-invitation p { color:rgba(241,238,230,.72); }
+.final-secondary { display:inline-flex; align-items:center; padding:.85rem 1.2rem; border:1px solid rgba(241,238,230,.4); color:#fff8ee; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.final-secondary:hover { border-color:#f07855; color:#f07855; }
+.final-meta { color:rgba(241,238,230,.58); }
+.member-editorial { background:transparent; }
+.member-empty { border-block:1px solid var(--club-line); }
+.site-header .text-white { color:var(--club-ink)!important; }
+.site-header .text-\[\#b9ed89\] { color:var(--club-accent)!important; }
+.mobile-menu { background:var(--club-bg); border-color:var(--club-line)!important; }
+.mobile-menu a, .mobile-menu button { color:var(--club-ink)!important; }
+.mobile-menu .text-\[\#b9ed89\] { color:var(--club-accent)!important; }
+.auth-page-motion { background:#1d211d!important; color:#fff8ee; }
+.auth-card-motion { background:#252b26!important; border-color:rgba(241,238,230,.18)!important; border-radius:2px!important; box-shadow:0 25px 70px rgba(0,0,0,.24)!important; }
+.auth-mascot-stage { background:var(--club-accent)!important; color:#fff8ee!important; }
+.auth-mascot-stage .bg-\[\#0b160f\] { background:#1d211d!important; }
+.auth-mascot-stage .text-\[\#a9e66e\] { color:#f07855!important; }
+.auth-form-panel { background:#252b26; }
+.auth-form-panel .text-\[\#a9e66e\], .auth-form-panel .text-\[\#c8eda8\],
+.auth-form-panel .text-\[\#d0f2b0\] { color:#f07855!important; }
+.auth-form-panel .bg-\[\#a9e66e\] { background:#f07855!important; }
+.auth-form-panel .border-\[\#a9e66e\]\/60 { border-color:rgba(240,120,85,.6)!important; }
+.auth-form-panel .focus\:border-\[\#a9e66e\]:focus { border-color:#f07855!important; }
+input, select, textarea { accent-color:var(--club-accent); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radius:2px; }
+.admin-dashboard, .admin-dashboard * { border-radius:2px; }
+.admin-dashboard article, .admin-dashboard form, .admin-dashboard aside { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
+.admin-dashboard .text-white { color:var(--club-ink)!important; }
+.run-registration article { border-radius:2px; }
+section[id] { scroll-margin-top:6rem; }
+@media(max-width:767px) {
+ .distance-editorial { border-right:1px solid var(--club-line); border-bottom:0; min-height:280px; }
+ .distance-editorial:last-child { border-bottom:1px solid var(--club-line); }
+ .about-title { font-size:clamp(3rem,15vw,5rem); }
+ .about-invite { padding:1.5rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .photo-marquee-track { animation:none!important; transform:none!important; }
+}
+
+.gallery-editorial-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
+.gallery-photo { position:relative; min-width:0; overflow:hidden; background:#ded8cc; border:1px solid var(--club-line); }
+.gallery-photo img { display:block; width:100%; height:100%; min-height:220px; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+.gallery-photo:hover img { transform:scale(1.035); filter:saturate(1.05); }
+.gallery-photo figcaption { position:absolute; left:0; right:0; bottom:0; display:flex; gap:.35rem; padding:2rem 1rem .8rem; background:linear-gradient(transparent,rgba(15,19,16,.65)); color:#fff8ee; font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.gallery-photo--lead { grid-column:span 7; grid-row:span 2; min-height:540px; }
+.gallery-photo--lead img { min-height:540px; }
+.gallery-photo--tall { grid-column:span 5; min-height:264px; }
+.gallery-photo--wide { grid-column:span 6; min-height:310px; }
+.gallery-photo--small { grid-column:span 3; min-height:250px; }
+.gallery-photo--small img,.gallery-photo--wide img,.gallery-photo--tall img { min-height:inherit; }
+.profile-page h1, .run-registration h1, .membership-page h1, .admin-dashboard h1 { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.045em; }
+.profile-page article, .profile-page .card, .run-registration article, .membership-page .card { border-radius:2px!important; }
+.run-registration article { background:var(--club-surface-raised)!important; border:1px solid var(--club-line)!important; }
+.admin-dashboard nav button { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
+.admin-dashboard nav button[aria-current="page"] { border-color:var(--club-accent)!important; }
+.admin-dashboard .text-primary { color:var(--club-accent)!important; }
+.membership-page .text-white { color:var(--club-ink)!important; }
+.membership-page .bg-dark { background:var(--club-surface-raised)!important; }
+.auth-form-panel .rounded-xl, .auth-form-panel .rounded-lg { border-radius:2px!important; }
+.auth-form-panel input, .auth-form-panel button { border-radius:2px!important; }
+[class*="text-[#a9e66e]"], [class*="text-[#b9ed89]"] { color:var(--club-accent)!important; }
+@media(max-width:767px) {
+ .gallery-editorial-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .gallery-photo--lead { grid-column:span 2; grid-row:auto; min-height:320px; }
+ .gallery-photo--lead img { min-height:320px; }
+ .gallery-photo--tall { grid-column:span 1; min-height:220px; }
+ .gallery-photo--wide { grid-column:span 2; min-height:220px; }
+ .gallery-photo--small { grid-column:span 1; min-height:190px; }
+}
+
+/* Text opacity utilities use ink on paper, and stay light only on intentionally dark surfaces. */
+[class*="text-white/"] { color:rgba(29,33,29,.72); }
+.hero-shell [class*="text-white/"],
+.site-footer [class*="text-white/"],
+.stats-panel [class*="text-white/"],
+.benefits-panel [class*="text-white/"],
+.about-cover [class*="text-white/"],
+.final-invitation [class*="text-white/"],
+.auth-page-motion [class*="text-white/"] { color:rgba(255,248,238,.76)!important; }
+.photo-gallery-section [class*="text-white/"] { color:rgba(29,33,29,.66)!important; }
+.auth-form-panel input { color:#fff8ee!important; background:#1d211d!important; border-color:rgba(241,238,230,.2)!important; }
+.auth-form-panel input::placeholder { color:rgba(255,248,238,.4)!important; }
+.auth-form-panel label { color:rgba(255,248,238,.85); }
+.run-registration .fixed { background:rgba(13,17,14,.82); }
+.run-registration .fixed > div { background:#252b26!important; border:1px solid rgba(241,238,230,.2); }
+.run-registration .fixed [class*="text-white"] { color:#fff8ee!important; }
+.membership-page .card { background:#faf8f2; border-color:var(--club-line); }
+.membership-page .card .text-white { color:var(--club-ink)!important; }
+.membership-page .card .text-offwhite\/90 { color:#454940!important; }
+.admin-dashboard .text-white\/45, .admin-dashboard .text-white\/50, .admin-dashboard .text-white\/60 { color:rgba(29,33,29,.6)!important; }

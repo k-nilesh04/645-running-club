@@ -5,17 +5,16 @@ import FAQ from "../components/FAQ.jsx";
 import PhotoGallery from "../components/PhotoGallery.jsx";
 import { getCommunityHighlights } from "../api/api.js";
 
-const runOptions = [
-  { distance: "03", unit: "KM", title: "The easy start", description: "A relaxed route to build confidence and enjoy the morning.", tag: "Beginner friendly" },
-  { distance: "05", unit: "KM", title: "Find your rhythm", description: "A little more distance. A steady pace. A great feeling.", tag: "Most popular" },
-  { distance: "10", unit: "KM", title: "Push your limits", description: "For runners ready to stretch their distance and challenge.", tag: "For the bold" },
+const distances = [
+  { value: "03", label: "KM", title: "The easy start", note: "Start where you are. A relaxed route to find your stride.", level: "Beginner friendly", className: "distance-start" },
+  { value: "05", label: "KM", title: "Find your rhythm", note: "A little more distance, a steady pace, and a good morning.", level: "Steady pace", className: "distance-middle" },
+  { value: "10", label: "KM", title: "Push your limits", note: "For runners ready to stretch their distance and challenge.", level: "Longer distance", className: "distance-long" },
 ];
-const values = [
-  { number: "01", title: "Move for health", description: "Make movement a natural part of your week.", icon: "✳" },
-  { number: "02", title: "Find your people", description: "Meet neighbours who make every kilometre better.", icon: "↗" },
-  { number: "03", title: "Grow together", description: "No race to win. Just progress worth celebrating.", icon: "⌁" },
+const reasons = [
+  ["01", "A stronger body", "A weekly reason to move, build stamina and look after your health."],
+  ["02", "A clearer head", "Fresh air, a change of pace and a little space before the week begins."],
+  ["03", "People who show up", "Familiar faces, new friends and encouragement along the route."],
 ];
-const benefits = ["A healthier heart and stronger body", "A clearer head and better mood", "A routine that actually sticks", "New friends and shared motivation"];
 
 function CommunityHighlights() {
   const [data, setData] = useState(null);
@@ -34,19 +33,16 @@ function CommunityHighlights() {
     { label: "Kilometres hosted", value: data.monthly.routeKmHosted },
   ];
   return (
-    <section className="section !py-12">
-      <div className="stats-panel rounded-[2rem] p-6 sm:p-9">
+    <section className="section !py-14">
+      <div className="stats-panel p-6 sm:p-9">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="eyebrow">The community in motion</p><h2 className="section-title mt-3">Small steps. Real momentum.</h2></div>
           <p className="text-xs text-white/40">{data.month}</p>
         </div>
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {stats.map((stat) => <div key={stat.label} className="border-l border-[#a9e66e]/35 pl-4"><p className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">{stat.value}</p><p className="mt-2 text-xs leading-5 text-white/50">{stat.label}</p></div>)}
+          {stats.map((stat) => <div key={stat.label} className="border-l border-white/20 pl-4"><p className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">{stat.value}</p><p className="mt-2 text-xs leading-5 text-white/50">{stat.label}</p></div>)}
         </div>
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div><p className="eyebrow">Weekly shout-out</p><p className="mt-2 font-display text-xl font-semibold text-white">{data.weeklySpotlight?.name || "Your name could be next."}</p><p className="mt-1 text-xs text-white/45">{data.weeklySpotlight ? `Attended ${data.weeklySpotlight.checkIns} ${data.weeklySpotlight.checkIns === 1 ? "run" : "runs"} this week` : "Keep showing up. Your moment is coming."}</p></div>
-          <span className="inline-flex w-fit items-center rounded-full border border-[#a9e66e]/25 bg-[#a9e66e]/10 px-4 py-2 text-xs font-semibold text-[#d0f2b0]">Community powered</span>
-        </div>
+        {data.weeklySpotlight?.name && <div className="mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow">This week's shout-out</p><p className="mt-2 font-display text-xl font-semibold text-white">{data.weeklySpotlight.name}</p></div><p className="text-xs text-white/55">Attended {data.weeklySpotlight.checkIns} {data.weeklySpotlight.checkIns === 1 ? "run" : "runs"} this week</p></div>}
       </div>
     </section>
   );
@@ -58,61 +54,68 @@ export default function Home() {
       <Hero />
 
       <section id="sunday-run" className="section scroll-mt-24">
-        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl"><p className="eyebrow">Your weekend, reimagined</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Make room for a <span className="text-[#a9e66e]">better</span> morning.</h2></div>
-          <p className="max-w-md text-sm leading-7 text-white/55">A simple weekly ritual that brings fresh air, good energy and great people into your life. No pressure. Just show up.</p>
+        <div className="ritual-heading grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-end">
+          <div><p className="eyebrow">The Sunday ritual / 06:15</p><h2 className="section-title mt-3 max-w-3xl">A better kind of <span className="text-primary">early.</span></h2></div>
+          <p className="max-w-lg text-sm leading-7 text-offwhite/65">The sky is still changing colour when we meet. Some come to train. Some come to clear their heads. Most come back for the people. Beginners are welcome; you do not need to arrive with a pace or a plan.</p>
         </div>
-        <div className="grid gap-3 rounded-[2rem] border border-white/10 bg-white/[.025] p-3 sm:grid-cols-3 sm:p-4">
-          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">When we meet</p><p className="mt-3 font-display text-3xl font-bold text-white">Sunday</p><p className="mt-1 text-sm text-white/45">Every single week</p></div>
-          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">Meet-up time</p><p className="mt-3 font-display text-3xl font-bold text-white">6:15 <span className="text-lg text-[#a9e66e]">AM</span></p><p className="mt-1 text-sm text-white/45">Start your day right</p></div>
-          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">Our meeting point</p><p className="mt-3 font-display text-2xl font-bold text-white">19B Park</p><p className="mt-1 text-sm text-white/45">Dwarka, New Delhi</p></div>
+        <div className="ritual-strip mt-10 grid gap-0 border-y border-[var(--club-line)] sm:grid-cols-3">
+          <div className="ritual-item p-5 sm:p-7"><p className="eyebrow">When</p><p className="mt-3 font-display text-3xl font-bold text-white">Sunday</p><p className="mt-1 text-sm text-offwhite/55">Every week</p></div>
+          <div className="ritual-item p-5 sm:p-7"><p className="eyebrow">Meet-up</p><p className="mt-3 font-display text-3xl font-bold text-white">6:15 <span className="text-primary">AM</span></p><p className="mt-1 text-sm text-offwhite/55">The day starts here</p></div>
+          <div className="ritual-item p-5 sm:p-7"><p className="eyebrow">Meeting point</p><p className="mt-3 font-display text-2xl font-bold text-white">Sector 19B Park</p><p className="mt-1 text-sm text-offwhite/55">Dwarka, New Delhi</p></div>
         </div>
       </section>
 
-      <section className="distance-section border-y border-white/10">
+      <section className="distance-section border-y border-[var(--club-line)]">
         <div className="section">
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow">Choose your own pace</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Every runner has a <span className="text-[#a9e66e]">starting line.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/50">Walk it. Jog it. Run it. The only pace that matters is yours.</p></div>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {runOptions.map((run, index) => <article key={run.distance} className={`distance-card group relative overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${index === 1 ? "distance-card-featured" : ""}`}>
-              <div className="flex items-start justify-between"><span className="font-display text-6xl font-bold tracking-[-.07em] text-white">{run.distance}<span className="ml-1 text-xl text-[#a9e66e]">{run.unit}</span></span><span className="rounded-full border border-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-white/45">{run.tag}</span></div>
-              <div className="mt-12"><h3 className="font-display text-xl font-bold text-white">{run.title}</h3><p className="mt-3 min-h-[3.5rem] text-sm leading-6 text-white/50">{run.description}</p></div>
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-white/35">645 Run Club</span><span className="text-lg text-[#a9e66e] transition-transform group-hover:translate-x-1">↗</span></div>
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow">Three ways to get moving</p><h2 className="section-title mt-3">Pick your <span className="text-primary">distance.</span></h2></div><p className="max-w-sm text-sm leading-7 text-offwhite/65">No ranking. No pressure. Choose what feels right this Sunday.</p></div>
+          <div className="distance-editorial-grid grid gap-0 lg:grid-cols-3">
+            {distances.map((run, index) => <article key={run.value} className={`distance-editorial ${run.className} group relative flex min-h-[330px] flex-col justify-between p-6 sm:p-8`}>
+              <div className="flex items-start justify-between gap-4"><span className="font-display text-7xl font-black leading-none tracking-[-.08em] sm:text-8xl">{run.value}<span className="ml-1 text-xl">{run.label}</span></span><span className="mt-2 text-[9px] font-bold uppercase tracking-[.17em]">{run.level}</span></div>
+              <div><p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] opacity-65">0{index + 1} / 03</p><h3 className="font-display text-2xl font-bold">{run.title}</h3><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{run.note}</p><NavLink to="/runs/register" className="mt-7 inline-flex items-center gap-3 border-t border-current/25 pt-4 text-[10px] font-bold uppercase tracking-[.17em]">Choose this distance <span aria-hidden="true">↗</span></NavLink></div>
             </article>)}
           </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
-          <div><p className="eyebrow">More than a run</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Good for your body.<br /><span className="text-[#a9e66e]">Great for your soul.</span></h2><p className="mt-5 max-w-md text-sm leading-7 text-white/55">We believe feeling better starts with small, consistent steps. Join a welcoming group where every effort counts and every person belongs.</p><div className="mt-7 flex flex-wrap gap-3"><NavLink to="/about" className="btn-primary">Our story <span aria-hidden="true">↗</span></NavLink><NavLink to="/join" className="hero-secondary">Become a member</NavLink></div></div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => <article key={value.number} className="value-card rounded-3xl p-5"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#a9e66e]/10 text-xl text-[#b9ed89]">{value.icon}</span><p className="mt-7 text-xs font-bold tracking-widest text-[#a9e66e]">{value.number}</p><h3 className="mt-2 font-display text-lg font-bold text-white">{value.title}</h3><p className="mt-2 text-xs leading-6 text-white/50">{value.description}</p></article>)}
+        <div className="community-story grid gap-9 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div><p className="eyebrow">Not a race. A rendezvous.</p><h2 className="section-title mt-3 max-w-xl">The miles are better <span className="text-primary">together.</span></h2><p className="mt-6 max-w-lg text-sm leading-7 text-offwhite/65">645 is built around a simple idea: make it easier to keep a promise to yourself. Meet neighbours, find a regular rhythm, cheer for the person beside you, and leave Sunday morning feeling glad you came.</p><div className="mt-7 flex flex-wrap gap-3"><NavLink to="/about" className="btn-outline">Read our story <span aria-hidden="true">↗</span></NavLink><NavLink to="/members" className="inline-flex items-center gap-2 px-3 py-3 text-xs font-bold uppercase tracking-[.12em] text-primary">Meet the community <span aria-hidden="true">↗</span></NavLink></div></div>
+          <div className="community-values">
+            {reasons.map(([number,title,description])=><article key={number} className="value-editorial grid grid-cols-[48px_1fr] gap-4 border-t border-[var(--club-line)] py-5"><span className="font-display text-sm font-bold text-primary">{number}</span><div><h3 className="font-display text-xl font-bold">{title}</h3><p className="mt-2 max-w-md text-sm leading-6 text-offwhite/60">{description}</p></div></article>)}
           </div>
         </div>
       </section>
 
       <CommunityHighlights />
 
-      <section className="section !pt-8">
+      <section className="section !pt-4">
         <PhotoGallery />
-        <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:flex-row sm:items-center sm:justify-between"><p className="max-w-xl text-sm leading-6 text-white/55">The best part of running is the people you meet along the way. Share your Sunday moments with us.</p><a href="https://instagram.com/645_runclub" target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#b9ed89] transition hover:text-white">Share your story ↗</a></div>
+        <div className="mt-8 flex flex-col gap-3 border-y border-[var(--club-line)] py-5 sm:flex-row sm:items-center sm:justify-between"><p className="max-w-xl text-sm leading-6 text-offwhite/65">The group is made in moments like these. Come make a few with us.</p><a href="https://instagram.com/645_runclub" target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-[.15em] text-primary transition hover:opacity-70">Find us on Instagram ↗</a></div>
       </section>
 
       <section className="section !pt-0">
-        <div className="benefits-panel grid gap-8 rounded-[2rem] p-7 sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-          <div><p className="eyebrow">A little goes a long way</p><h2 className="section-title mt-3 text-3xl sm:text-4xl">Your body will<br />thank you for it.</h2></div>
-          <div className="grid gap-3 sm:grid-cols-2">{benefits.map((benefit) => <p key={benefit} className="flex items-start gap-3 border-b border-white/10 py-3 text-sm text-white/70"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#a9e66e]/15 text-[11px] text-[#b9ed89]">✓</span>{benefit}</p>)}</div>
+        <div className="benefits-panel grid gap-8 p-7 sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div><p className="eyebrow">What stays with you</p><h2 className="section-title mt-3 max-w-md">A little more than the kilometres.</h2></div>
+          <div className="grid gap-0 sm:grid-cols-2">{["A healthier weekly rhythm","A clearer head before Monday","Motivation that comes from people","Friendships beyond the finish"].map((item,index)=><p key={item} className="flex gap-4 border-t border-white/15 py-4 text-sm text-white/75"><span className="font-display text-sm font-bold text-primary">0{index+1}</span>{item}</p>)}</div>
         </div>
       </section>
 
       <section className="section !pt-0">
-        <div className="mb-7"><p className="eyebrow">Find your way here</p><h2 className="section-title mt-3 text-3xl sm:text-4xl">Meet us at Dwarka Sector 19B Park.</h2><p className="mt-2 text-sm text-white/50">Your Sunday morning starts here.</p></div>
-        <div className="overflow-hidden rounded-[1.75rem] border border-white/10 p-2"><div className="relative h-[300px] w-full overflow-hidden rounded-2xl sm:h-[400px]"><iframe title="Dwarka Sector 19B Park map" src="https://www.google.com/maps?q=19B+Park,+Dwarka,+Sector+19,+New+Delhi&output=embed" className="absolute inset-0 h-full w-full border-0" allowFullScreen loading="lazy" /></div></div>
+        <div className="location-heading mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow">Find the starting point</p><h2 className="section-title mt-3">Sector 19B. <span className="text-primary">Sunday.</span> 6:15.</h2><p className="mt-2 text-sm text-offwhite/65">Dwarka Sector 19B Park, New Delhi.</p></div><a className="btn-outline self-start" href="https://www.google.com/maps/dir/?api=1&destination=Dwarka+Sector+19B+Park,+New+Delhi" target="_blank" rel="noreferrer">Get directions ↗</a></div>
+        <div className="overflow-hidden border-y border-[var(--club-line)] py-2"><div className="relative h-[280px] w-full overflow-hidden sm:h-[390px]"><iframe title="Dwarka Sector 19B Park map" src="https://www.google.com/maps?q=Dwarka+Sector+19B+Park,+New+Delhi&output=embed" className="absolute inset-0 h-full w-full border-0" allowFullScreen loading="lazy" /></div></div>
       </section>
 
       <section className="section !pt-0">
-        <div className="mb-7"><p className="eyebrow">Good to know</p><h2 className="section-title mt-3 text-3xl sm:text-4xl">A few things you might wonder.</h2></div>
+        <div className="mb-7"><p className="eyebrow">Good to know</p><h2 className="section-title mt-3">First time? Start here.</h2></div>
         <FAQ />
+      </section>
+
+      <section className="final-invitation mx-5 mb-16 sm:mx-8 lg:mx-14">
+        <div className="grid gap-8 p-7 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div><p className="eyebrow">Next Sunday is closer than you think</p><h2 className="mt-4 max-w-4xl font-display text-4xl font-black uppercase leading-[.9] tracking-[-.06em] sm:text-6xl">Your next Sunday<br />starts <span>here.</span></h2><p className="mt-5 max-w-lg text-sm leading-7">Meet us at Dwarka Sector 19B Park. Bring water, wear what feels comfortable, and bring yourself.</p></div>
+          <div className="flex flex-wrap gap-3"><NavLink to="/runs/register" className="btn-primary">Join the next run ↗</NavLink><NavLink to="/about" className="final-secondary">Our story</NavLink></div>
+        </div>
+        <div className="final-meta flex flex-wrap justify-between gap-2 border-t border-white/20 px-7 py-4 text-[10px] font-bold uppercase tracking-[.18em] sm:px-12"><span>Every Sunday · 6:15 AM</span><span>Dwarka, New Delhi · 645 Run Club</span></div>
       </section>
     </div>
   );
