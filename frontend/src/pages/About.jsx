@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import PhotoGallery from "../components/PhotoGallery.jsx";
+import aboutPhoto from "../clubImage/b.png";
 
 const mission = ["Encourage healthy habits", "Make consistency feel achievable", "Build confidence through movement", "Create friendships across the neighbourhood", "Make room for every pace"];
 const vision = ["A stronger running community in Dwarka", "A welcoming place to begin and keep going", "Healthy routines that last beyond Sunday"];
@@ -7,7 +8,7 @@ const vision = ["A stronger running community in Dwarka", "A welcoming place to 
 export default function About() {
   return (
     <div className="about-page">
-      <section className="about-cover">
+      <section className="about-cover" style={{ "--about-image": `url("${aboutPhoto}")` }}>
         <div className="section relative z-10 py-20 md:py-28">
           <p className="eyebrow">Our story / Dwarka, New Delhi</p>
           <h1 className="about-title mt-6 max-w-5xl font-display font-black uppercase">We run for the<br /><span>feeling.</span> We stay<br />for the people.</h1>
