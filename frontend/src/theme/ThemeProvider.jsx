@@ -1,0 +1,31 @@
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
+
+const ThemeContext = createContext(null);
+const STORAGE_KEY = "645-theme";
+
+function readTheme() {
+  if (typeof window === "undefined") return "light";
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(readTheme);
+  const applyTheme = useCallback(nextTheme => {
+    const value = nextTheme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = value;
+    document.documentElement.style.colorScheme = value;
+    window.localStorage.setItem(STORAGE_KEY, value);
+    setTheme(value);
+  }, []);
+  const toggleTheme = useCallback(() => applyTheme(theme === "light" ? "dark" : "light"), [applyTheme, theme]);
+  const value = useMemo(() => ({ theme, toggleTheme, setTheme: applyTheme }), [theme, toggleTheme, applyTheme]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error("useTheme must be used within ThemeProvider");
+  return context;
+}
