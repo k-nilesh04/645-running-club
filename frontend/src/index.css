@@ -1416,3 +1416,48 @@ h1, h2, h3, h4,
   font-optical-sizing: auto;
   text-wrap: balance;
 }
+
+
+/* Distance numerals: give the number and KM unit room to breathe on every page. */
+.distance-editorial > div:first-child > span:first-child,
+.hero-plan-card .grid-cols-3 > div > span:first-child,
+.run-distance-value,
+.footer-distance-line {
+  font-family: "DM Sans", sans-serif !important;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-kerning: normal;
+  letter-spacing: .025em !important;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.distance-editorial > div:first-child > span:first-child > span {
+  margin-left: .28em !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: .34em !important;
+  font-weight: 750;
+  letter-spacing: .09em !important;
+  vertical-align: .16em;
+}
+.hero-plan-card .grid-cols-3 > div > span:first-child {
+  display: inline-block;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  letter-spacing: .045em !important;
+}
+.run-distance-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  font-size: .95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.run-distance-value .distance-unit {
+  font-size: .72em;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .78;
+}
+.footer-distance-line {
+  font-size: .7rem;
+  letter-spacing: .14em !important;
+}
