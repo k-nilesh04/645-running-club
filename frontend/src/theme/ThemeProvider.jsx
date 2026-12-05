@@ -18,7 +18,7 @@ export function ThemeProvider({ children }) {
     const value = nextTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = value;
     document.documentElement.style.colorScheme = value;
-    window.localStorage.setItem(STORAGE_KEY, value);
+    try { window.localStorage.setItem(STORAGE_KEY, value); } catch { /* The in-memory theme still works when storage is blocked. */ }
     setTheme(value);
   }, []);
   const toggleTheme = useCallback(() => applyTheme(theme === "light" ? "dark" : "light"), [applyTheme, theme]);
