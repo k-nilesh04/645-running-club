@@ -1,61 +1,43 @@
-import PhotoGallery from "../components/PhotoGallery";
+import { NavLink } from "react-router-dom";
+import PhotoGallery from "../components/PhotoGallery.jsx";
 
-const coreValues = [
-  { title: "Health", description: "Making an active lifestyle easier to maintain." },
-  { title: "Community", description: "Meeting people and finding encouragement." },
-  { title: "Discipline", description: "Keeping a promise to yourself each week." },
-  { title: "Consistency", description: "Small efforts that add up over time." },
-];
-
-const mission = ["Encourage healthy habits.", "Promote consistency.", "Build confidence.", "Create friendships.", "Spread positivity."];
-const vision = ["Create India's strongest running community.", "Become a benchmark for community-driven fitness.", "Turn simple routines into lifelong healthy habits."];
+const mission = ["Encourage healthy habits", "Make consistency feel achievable", "Build confidence through movement", "Create friendships across the neighbourhood", "Make room for every pace"];
+const vision = ["A stronger running community in Dwarka", "A welcoming place to begin and keep going", "Healthy routines that last beyond Sunday"];
 
 export default function About() {
   return (
-    <div>
-      <section className="border-b border-white/10 bg-[#171b18]">
-        <div className="section py-16 md:py-20">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">A community in Dwarka</p>
-          <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-6xl">We run for the feeling.<br /><span className="text-primary">We stay for the people.</span></h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-offwhite/60">645 Run Club brings people together to move, connect and make a healthier lifestyle part of the week.</p>
+    <div className="about-page">
+      <section className="about-cover">
+        <div className="section relative z-10 py-20 md:py-28">
+          <p className="eyebrow">Our story / Dwarka, New Delhi</p>
+          <h1 className="about-title mt-6 max-w-5xl font-display font-black uppercase">We run for the<br /><span>feeling.</span> We stay<br />for the people.</h1>
+          <p className="mt-8 max-w-xl text-base leading-8 text-white/75">645 Run Club is a community-driven initiative built around a simple Sunday ritual: meet, move, and make a healthier week feel possible.</p>
+          <div className="mt-12 flex flex-wrap gap-8 border-t border-white/30 pt-5 text-[10px] font-bold uppercase tracking-[.2em] text-white/65"><span>Every Sunday</span><span>06:15 AM</span><span>Sector 19B Park</span></div>
         </div>
       </section>
-
       <section id="our-story" className="section">
-        <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our story</p><h2 className="section-title mt-3">It starts with showing up.</h2></div>
-          <div className="max-w-2xl space-y-4 text-sm leading-7 text-offwhite/65">
-            <p>645 Run Club is a community-driven initiative that encourages people across all age groups to build a healthier lifestyle, one Sunday at a time. Every Sunday morning, runners gather at Dwarka Sector 19B Park to improve their fitness, meet like-minded people, and build a routine that lasts.</p>
-            <p className="border-l-2 border-primary pl-4 font-display text-xl font-semibold text-white">Make India health conscious.</p>
+        <div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
+          <div><p className="eyebrow">Why we meet</p><h2 className="section-title mt-3">It starts with showing up.</h2></div>
+          <div className="max-w-3xl space-y-5 text-sm leading-8 text-offwhite/70">
+            <p>Every Sunday morning, runners gather at Dwarka Sector 19B Park to improve their fitness, meet like-minded people and build a routine that lasts. Some arrive with years of running behind them. Others are taking their first steps. Both belong here.</p>
+            <p>We keep the format simple: three distance options, one shared meeting point and a community that makes it easier to come back next week.</p>
+            <p className="border-l-2 border-primary pl-5 font-display text-2xl font-bold leading-tight text-white">Make India health conscious.</p>
           </div>
         </div>
       </section>
-
-      <section className="border-y border-white/10 bg-black/10">
-        <div className="section">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our vision</p><h2 className="section-title mt-3">What we're working towards.</h2><ul className="mt-6 space-y-4">{vision.map((item) => <li key={item} className="flex gap-3 border-b border-white/10 pb-3 text-sm leading-6 text-offwhite/70"><span className="text-primary">—</span>{item}</li>)}</ul></div>
-            <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our mission</p><h2 className="section-title mt-3">What we do along the way.</h2><ul className="mt-6 space-y-4">{mission.map((item) => <li key={item} className="flex gap-3 border-b border-white/10 pb-3 text-sm leading-6 text-offwhite/70"><span className="text-primary">—</span>{item}</li>)}</ul></div>
-          </div>
+      <section className="about-manifesto">
+        <div className="section grid gap-12 lg:grid-cols-2">
+          <div><p className="eyebrow">Our vision</p><h2 className="section-title mt-3">A neighbourhood that moves.</h2><ul className="mt-7">{vision.map((item,i)=><li key={item} className="about-list-row"><span>0{i+1}</span>{item}</li>)}</ul></div>
+          <div><p className="eyebrow">Our mission</p><h2 className="section-title mt-3">What we practise, every week.</h2><ul className="mt-7">{mission.map((item,i)=><li key={item} className="about-list-row"><span>0{i+1}</span>{item}</li>)}</ul></div>
         </div>
       </section>
-
       <section className="section">
-        <div className="mb-7"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">The people and the moments</p><h2 className="section-title mt-3">A look at our Sundays.</h2></div>
         <PhotoGallery />
       </section>
-
-      <section className="section pt-0">
-        <div className="mb-8"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">What matters to us</p><h2 className="section-title mt-3">Four things we believe in.</h2></div>
-        <div className="grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
-          {coreValues.map((value, index) => <article key={value.title} className="border-t border-white/10 py-5 sm:px-5"><p className="text-xs font-semibold text-primary">0{index + 1}</p><h3 className="mt-5 font-display text-xl font-semibold text-white">{value.title}</h3><p className="mt-2 text-sm leading-6 text-offwhite/55">{value.description}</p></article>)}
-        </div>
-      </section>
-
-      <section className="section pt-0">
-        <div className="flex flex-col gap-5 border-y border-primary/30 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div><h2 className="font-display text-2xl font-bold text-white">Want to join us next Sunday?</h2><p className="mt-2 text-sm text-offwhite/55">There's room for one more runner.</p></div>
-          <a href="/join" className="btn-primary self-start sm:self-auto">Join 645 Run Club</a>
+      <section className="section !pt-0">
+        <div className="about-invite grid gap-6 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div><p className="eyebrow">There is room beside us</p><h2 className="section-title mt-3 max-w-2xl">Your first run can be this Sunday.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-offwhite/65">Meet at Dwarka Sector 19B Park at 6:15 AM. Choose 3, 5 or 10 kilometres. Start at your own pace.</p></div>
+          <NavLink to="/runs/register" className="btn-primary self-start">Run with 645 ↗</NavLink>
         </div>
       </section>
     </div>
