@@ -624,7 +624,8 @@ iframe { display:block; }
   --club-surface: #e7e2d8;
   --club-surface-raised: #faf8f2;
   --club-accent: #e44f2b;
-  --club-accent-soft: #f5c0ad;\n  --club-green: #e44f2b;\n  --club-green-soft: #f5c0ad;
+  --club-accent-soft: #f5c0ad;
+  --club-green: #e44f2b;\n  --club-green-soft: #f5c0ad;
   --club-ink: #1d211d;
   --club-white: #1d211d;
   --club-muted: #6e7069;
@@ -788,7 +789,6 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radi
 .admin-dashboard, .admin-dashboard * { border-radius:2px; }
 .admin-dashboard article, .admin-dashboard form, .admin-dashboard aside { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
 .admin-dashboard .text-white { color:var(--club-ink)!important; }
-.admin-dashboard .bg-primary { color:#fff8ee!important; }
 .run-registration article { border-radius:2px; }
 section[id] { scroll-margin-top:6rem; }
 @media(max-width:767px) {
@@ -814,17 +814,11 @@ section[id] { scroll-margin-top:6rem; }
 .gallery-photo--small img,.gallery-photo--wide img,.gallery-photo--tall img { min-height:inherit; }
 .profile-page h1, .run-registration h1, .membership-page h1, .admin-dashboard h1 { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.045em; }
 .profile-page article, .profile-page .card, .run-registration article, .membership-page .card { border-radius:2px!important; }
-.profile-page .bg-\\[\\#171b18\\], .profile-page .bg-\\[\\#202420\\] { background:var(--club-surface-raised)!important; }
 .run-registration article { background:var(--club-surface-raised)!important; border:1px solid var(--club-line)!important; }
-.run-registration .text-offwhite\\/55, .run-registration .text-offwhite\\/45 { color:#6e7069; }
 .admin-dashboard nav button { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
 .admin-dashboard nav button[aria-current="page"] { border-color:var(--club-accent)!important; }
-.admin-dashboard .bg-\\[\\#1b201c\\], .admin-dashboard .bg-\\[\\#202420\\], .admin-dashboard .bg-\\[\\#171b18\\] { background:var(--club-surface-raised)!important; }
 .admin-dashboard .text-primary { color:var(--club-accent)!important; }
-.admin-dashboard .border-white\\/10, .admin-dashboard .border-white\\/15 { border-color:var(--club-line)!important; }
 .membership-page .text-white { color:var(--club-ink)!important; }
-.membership-page .text-offwhite\\/70, .membership-page .text-offwhite\\/60 { color:#61645d!important; }
-.membership-page .border-white\\/10 { border-color:var(--club-line)!important; }
 .membership-page .bg-dark { background:var(--club-surface-raised)!important; }
 .auth-form-panel .rounded-xl, .auth-form-panel .rounded-lg { border-radius:2px!important; }
 .auth-form-panel input, .auth-form-panel button { border-radius:2px!important; }
@@ -837,3 +831,24 @@ section[id] { scroll-margin-top:6rem; }
  .gallery-photo--wide { grid-column:span 2; min-height:220px; }
  .gallery-photo--small { grid-column:span 1; min-height:190px; }
 }
+
+/* Text opacity utilities use ink on paper, and stay light only on intentionally dark surfaces. */
+[class*="text-white/"] { color:rgba(29,33,29,.72); }
+.hero-shell [class*="text-white/"],
+.site-footer [class*="text-white/"],
+.stats-panel [class*="text-white/"],
+.benefits-panel [class*="text-white/"],
+.about-cover [class*="text-white/"],
+.final-invitation [class*="text-white/"],
+.auth-page-motion [class*="text-white/"] { color:rgba(255,248,238,.76)!important; }
+.photo-gallery-section [class*="text-white/"] { color:rgba(29,33,29,.66)!important; }
+.auth-form-panel input { color:#fff8ee!important; background:#1d211d!important; border-color:rgba(241,238,230,.2)!important; }
+.auth-form-panel input::placeholder { color:rgba(255,248,238,.4)!important; }
+.auth-form-panel label { color:rgba(255,248,238,.85); }
+.run-registration .fixed { background:rgba(13,17,14,.82); }
+.run-registration .fixed > div { background:#252b26!important; border:1px solid rgba(241,238,230,.2); }
+.run-registration .fixed [class*="text-white"] { color:#fff8ee!important; }
+.membership-page .card { background:#faf8f2; border-color:var(--club-line); }
+.membership-page .card .text-white { color:var(--club-ink)!important; }
+.membership-page .card .text-offwhite\/90 { color:#454940!important; }
+.admin-dashboard .text-white\/45, .admin-dashboard .text-white\/50, .admin-dashboard .text-white\/60 { color:rgba(29,33,29,.6)!important; }
