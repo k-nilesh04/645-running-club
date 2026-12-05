@@ -1,11 +1,10 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
-import Members from "./pages/Members.jsx";
 import JoinClub from "./pages/JoinClub.jsx";
 import Auth from "./pages/Auth.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -35,7 +34,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/members" element={<Members />} />
+          <Route path="/members" element={<Navigate to="/" replace />} />
           <Route path="/runs" element={<Runs />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/membership" element={<JoinClub />} />
