@@ -1106,3 +1106,12 @@ input,select,textarea,.distance-card,.distance-editorial,.ritual-strip,.about-ma
   html,body,#root,.site-header,.site-footer,.card,.mobile-menu,.run-chat__panel,
   input,select,textarea,.distance-card,.distance-editorial,.ritual-strip,.about-manifesto { transition:none!important; }
 }
+
+/* Tailwind's fixed neutral text utility must follow the active theme too. */
+.text-offwhite { color:var(--club-text)!important; }
+.text-dark { color:var(--club-text)!important; }
+@media(min-width:1024px) and (max-width:1279px) {
+  .site-header nav { gap:.65rem; }
+  .site-header .theme-toggle { width:40px; padding:.45rem; }
+  .site-header .theme-toggle__label { display:none; }
+}
