@@ -8,7 +8,7 @@ const primaryLinks = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "Our story" },
   { to: "/members", label: "Members" },
-  { to: "/runs/register", label: "Sunday runs" },
+  { to: "/runs", label: "Sunday runs" },
 ];
 
 function ThemeToggle({ compact = false }) {
