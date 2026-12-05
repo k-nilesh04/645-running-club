@@ -1115,3 +1115,204 @@ input,select,textarea,.distance-card,.distance-editorial,.ritual-strip,.about-ma
   .site-header .theme-toggle { width:40px; padding:.45rem; }
   .site-header .theme-toggle__label { display:none; }
 }
+
+
+/* =========================================================
+   Theme consistency patch — semantic text and surface colors
+   Keep neutral text tied to the active theme; reserve fixed
+   light text only for deliberately dark/photographic panels.
+   ========================================================= */
+:root, :root[data-theme="light"] {
+  --club-readable-text: #1d211d;
+  --club-readable-muted: #686b63;
+  --club-on-dark: #fff8ee;
+  --club-on-dark-muted: rgba(255,248,238,.76);
+}
+:root[data-theme="dark"] {
+  --club-readable-text: #f1eee6;
+  --club-readable-muted: #b2b7ad;
+  --club-on-dark: #fff8ee;
+  --club-on-dark-muted: rgba(255,248,238,.76);
+}
+
+/* Tailwind's white/opacity and neutral utility classes were previously
+   hard-coded for the light palette, leaving dark-mode text too dark. */
+.text-white,
+[class*="text-white/"],
+.text-black,
+[class*="text-gray-"],
+[class*="text-slate-"],
+[class*="text-zinc-"],
+[class*="text-neutral-"],
+.text-offwhite,
+[class*="text-offwhite/"] {
+  color: var(--club-readable-muted);
+}
+.text-white,
+.text-black,
+.text-offwhite {
+  color: var(--club-readable-text);
+}
+
+/* The membership card must switch with the selected theme instead of
+   remaining a pale card with dark text in dark mode. */
+.membership-page .card {
+  background: var(--club-surface-raised) !important;
+  color: var(--club-readable-text) !important;
+  border-color: var(--club-line) !important;
+}
+.membership-page .card .text-white,
+.membership-page .card .text-offwhite {
+  color: var(--club-readable-text) !important;
+}
+.membership-page .card [class*="text-offwhite/"],
+.membership-page .card [class*="text-white/"] {
+  color: var(--club-readable-muted) !important;
+}
+.membership-page .card .bg-dark {
+  background: var(--club-surface) !important;
+}
+.admin-dashboard .text-white,
+.admin-dashboard [class*="text-white/"],
+.admin-dashboard [class*="text-offwhite/"] {
+  color: var(--club-readable-muted) !important;
+}
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard .text-white {
+  color: var(--club-readable-text) !important;
+}
+
+/* These are intentionally dark brand surfaces in both themes. */
+.hero-shell,
+.about-cover,
+.final-invitation,
+.stats-panel,
+.benefits-panel,
+.site-footer,
+.auth-page-motion,
+.auth-form-panel,
+.run-registration .fixed,
+.run-registration .fixed > div {
+  color: var(--club-on-dark);
+}
+.hero-shell .text-white,
+.hero-shell [class*="text-white/"],
+.hero-shell .text-offwhite,
+.hero-shell [class*="text-offwhite/"],
+.about-cover .text-white,
+.about-cover [class*="text-white/"],
+.about-cover .text-offwhite,
+.about-cover [class*="text-offwhite/"],
+.final-invitation .text-white,
+.final-invitation [class*="text-white/"],
+.final-invitation .text-offwhite,
+.final-invitation [class*="text-offwhite/"],
+.stats-panel .text-white,
+.stats-panel [class*="text-white/"],
+.stats-panel .text-offwhite,
+.stats-panel [class*="text-offwhite/"],
+.benefits-panel .text-white,
+.benefits-panel [class*="text-white/"],
+.benefits-panel .text-offwhite,
+.benefits-panel [class*="text-offwhite/"],
+.site-footer .text-white,
+.site-footer [class*="text-white/"],
+.site-footer .text-offwhite,
+.site-footer [class*="text-offwhite/"],
+.auth-page-motion .text-white,
+.auth-page-motion [class*="text-white/"],
+.auth-page-motion .text-offwhite,
+.auth-page-motion [class*="text-offwhite/"],
+.auth-form-panel .text-white,
+.auth-form-panel [class*="text-white/"],
+.auth-form-panel .text-offwhite,
+.auth-form-panel [class*="text-offwhite/"],
+.run-registration .fixed .text-white,
+.run-registration .fixed [class*="text-white/"] {
+  color: var(--club-on-dark-muted) !important;
+}
+.hero-shell h1,
+.hero-shell h2,
+.hero-shell h3,
+.hero-shell .text-white,
+.about-cover h1,
+.about-cover h2,
+.final-invitation h2,
+.stats-panel h2,
+.benefits-panel h2,
+.site-footer h2,
+.site-footer h3,
+.auth-page-motion h1,
+.auth-form-panel h1,
+.auth-form-panel h2 {
+  color: var(--club-on-dark) !important;
+}
+
+/* Text placed on accent-filled controls/cards uses the contrast token. */
+.bg-primary .text-white,
+.bg-primary [class*="text-white/"],
+.distance-middle,
+.distance-middle .text-white,
+.distance-middle [class*="text-white/"],
+.distance-card-featured,
+.distance-card-featured .text-white,
+.distance-card-featured [class*="text-white/"] {
+  color: var(--club-accent-contrast) !important;
+}
+
+/* Standard content surfaces, inputs and FAQ answers follow theme tokens. */
+.card,
+.distance-card,
+.distance-editorial,
+.value-editorial,
+.member-editorial,
+.member-empty,
+.about-invite,
+.faq-trigger,
+.profile-page,
+.run-registration,
+.membership-page {
+  color: var(--club-readable-text);
+}
+.faq-trigger { color: var(--club-readable-text) !important; }
+.faq-list [class*="text-offwhite/"],
+.faq-list [class*="text-white/"] { color: var(--club-readable-muted) !important; }
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  color: var(--club-readable-text) !important;
+  background: var(--club-input) !important;
+  border-color: var(--club-input-border) !important;
+}
+input::placeholder,
+textarea::placeholder { color: var(--club-readable-muted) !important; opacity: .8; }
+select option { color: var(--club-readable-text); background: var(--club-input); }
+.site-header,
+.site-header .text-white,
+.site-header .nav-location,
+.mobile-menu,
+.mobile-menu .mobile-nav-link,
+.mobile-menu .nav-utility {
+  color: var(--club-readable-text);
+}
+.site-header .nav-location,
+.nav-link,
+.nav-utility { color: var(--club-readable-muted); }
+.site-footer { background: #1d211d !important; }
+.site-footer .text-primary,
+.site-footer .eyebrow { color: #f07855 !important; }
+.photo-gallery-section [class*="text-white/"] {
+  color: var(--club-readable-muted) !important;
+}
+.gallery-photo figcaption,
+.photo-marquee-item figcaption { color: #fff8ee !important; }
+
+/* Keep the auth form legible: it is deliberately dark in both themes. */
+.auth-form-panel input:not([type="checkbox"]):not([type="radio"]) {
+  color: #fff8ee !important;
+  background: #171c18 !important;
+  border-color: rgba(241,238,230,.22) !important;
+}
+.auth-form-panel input::placeholder { color: rgba(255,248,238,.48) !important; }
