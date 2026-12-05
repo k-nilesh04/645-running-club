@@ -59,21 +59,21 @@ export default function Home() {
 
       <section id="sunday-run" className="section scroll-mt-24">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl"><p className="eyebrow">Your weekend, reimagined</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Make room for a <span className="text-[#a9e66e]">better</span> morning.</h2></div>
+          <div className="max-w-2xl"><p className="eyebrow">Your weekend, reimagined</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Make room for a <span className="text-[var(--club-accent)]">better</span> morning.</h2></div>
           <p className="max-w-md text-sm leading-7 text-white/55">A simple weekly ritual that brings fresh air, good energy and great people into your life. No pressure. Just show up.</p>
         </div>
-        <div className="grid gap-3 rounded-[2rem] border border-white/10 bg-white/[.025] p-3 sm:grid-cols-3 sm:p-4">
-          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">When we meet</p><p className="mt-3 font-display text-3xl font-bold text-white">Sunday</p><p className="mt-1 text-sm text-white/45">Every single week</p></div>
-          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">Meet-up time</p><p className="mt-3 font-display text-3xl font-bold text-white">6:15 <span className="text-lg text-[#a9e66e]">AM</span></p><p className="mt-1 text-sm text-white/45">Start your day right</p></div>
+        <div className="ritual-strip grid gap-0 border-y border-[var(--club-line)] sm:grid-cols-3">
+          <div className="ritual-item p-5 sm:p-7"><p className="eyebrow">When we meet</p><p className="mt-3 font-display text-3xl font-bold text-white">Sunday</p><p className="mt-1 text-sm text-white/45">Every single week</p></div>
+          <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">Meet-up time</p><p className="mt-3 font-display text-3xl font-bold text-white">6:15 <span className="text-lg text-[var(--club-accent)]">AM</span></p><p className="mt-1 text-sm text-white/45">Start your day right</p></div>
           <div className="rounded-2xl bg-[#122319] p-5"><p className="eyebrow">Our meeting point</p><p className="mt-3 font-display text-2xl font-bold text-white">19B Park</p><p className="mt-1 text-sm text-white/45">Dwarka, New Delhi</p></div>
         </div>
       </section>
 
-      <section className="distance-section border-y border-white/10">
+      <section className="distance-section border-y border-[var(--club-line)]">
         <div className="section">
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow">Choose your own pace</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Every runner has a <span className="text-[#a9e66e]">starting line.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/50">Walk it. Jog it. Run it. The only pace that matters is yours.</p></div>
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow">Choose your own pace</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Every runner has a <span className="text-[var(--club-accent)]">starting line.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/50">Walk it. Jog it. Run it. The only pace that matters is yours.</p></div>
           <div className="grid gap-4 lg:grid-cols-3">
-            {runOptions.map((run, index) => <article key={run.distance} className={`distance-card group relative overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${index === 1 ? "distance-card-featured" : ""}`}>
+            {runOptions.map((run, index) => <article key={run.distance} className={`distance-card group relative overflow-hidden p-6 sm:p-7 ${index === 1 ? "distance-card-featured" : ""}`}>
               <div className="flex items-start justify-between"><span className="font-display text-6xl font-bold tracking-[-.07em] text-white">{run.distance}<span className="ml-1 text-xl text-[#a9e66e]">{run.unit}</span></span><span className="rounded-full border border-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-white/45">{run.tag}</span></div>
               <div className="mt-12"><h3 className="font-display text-xl font-bold text-white">{run.title}</h3><p className="mt-3 min-h-[3.5rem] text-sm leading-6 text-white/50">{run.description}</p></div>
               <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-white/35">645 Run Club</span><span className="text-lg text-[#a9e66e] transition-transform group-hover:translate-x-1">↗</span></div>
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
           <div><p className="eyebrow">More than a run</p><h2 className="section-title mt-3 text-4xl sm:text-5xl">Good for your body.<br /><span className="text-[#a9e66e]">Great for your soul.</span></h2><p className="mt-5 max-w-md text-sm leading-7 text-white/55">We believe feeling better starts with small, consistent steps. Join a welcoming group where every effort counts and every person belongs.</p><div className="mt-7 flex flex-wrap gap-3"><NavLink to="/about" className="btn-primary">Our story <span aria-hidden="true">↗</span></NavLink><NavLink to="/join" className="hero-secondary">Become a member</NavLink></div></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => <article key={value.number} className="value-card rounded-3xl p-5"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#a9e66e]/10 text-xl text-[#b9ed89]">{value.icon}</span><p className="mt-7 text-xs font-bold tracking-widest text-[#a9e66e]">{value.number}</p><h3 className="mt-2 font-display text-lg font-bold text-white">{value.title}</h3><p className="mt-2 text-xs leading-6 text-white/50">{value.description}</p></article>)}
+            {values.map((value) => <article key={value.number} className="value-card p-5"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#a9e66e]/10 text-xl text-[#b9ed89]">{value.icon}</span><p className="mt-7 text-xs font-bold tracking-widest text-[#a9e66e]">{value.number}</p><h3 className="mt-2 font-display text-lg font-bold text-white">{value.title}</h3><p className="mt-2 text-xs leading-6 text-white/50">{value.description}</p></article>)}
           </div>
         </div>
       </section>
@@ -99,7 +99,7 @@ export default function Home() {
       </section>
 
       <section className="section !pt-0">
-        <div className="benefits-panel grid gap-8 rounded-[2rem] p-7 sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+        <div className="benefits-panel grid gap-8 p-7 sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
           <div><p className="eyebrow">A little goes a long way</p><h2 className="section-title mt-3 text-3xl sm:text-4xl">Your body will<br />thank you for it.</h2></div>
           <div className="grid gap-3 sm:grid-cols-2">{benefits.map((benefit) => <p key={benefit} className="flex items-start gap-3 border-b border-white/10 py-3 text-sm text-white/70"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#a9e66e]/15 text-[11px] text-[#b9ed89]">✓</span>{benefit}</p>)}</div>
         </div>
@@ -107,7 +107,7 @@ export default function Home() {
 
       <section className="section !pt-0">
         <div className="mb-7"><p className="eyebrow">Find your way here</p><h2 className="section-title mt-3 text-3xl sm:text-4xl">Meet us at Dwarka Sector 19B Park.</h2><p className="mt-2 text-sm text-white/50">Your Sunday morning starts here.</p></div>
-        <div className="overflow-hidden rounded-[1.75rem] border border-white/10 p-2"><div className="relative h-[300px] w-full overflow-hidden rounded-2xl sm:h-[400px]"><iframe title="Dwarka Sector 19B Park map" src="https://www.google.com/maps?q=19B+Park,+Dwarka,+Sector+19,+New+Delhi&output=embed" className="absolute inset-0 h-full w-full border-0" allowFullScreen loading="lazy" /></div></div>
+        <div className="overflow-hidden border-y border-[var(--club-line)] py-2"><div className="relative h-[300px] w-full overflow-hidden sm:h-[400px]"><iframe title="Dwarka Sector 19B Park map" src="https://www.google.com/maps?q=19B+Park,+Dwarka,+Sector+19,+New+Delhi&output=embed" className="absolute inset-0 h-full w-full border-0" allowFullScreen loading="lazy" /></div></div>
       </section>
 
       <section className="section !pt-0">
