@@ -125,3 +125,40 @@ pre,code { max-width:100%; overflow-x:auto; }
   .photo-marquee-track,.photo-marquee-right .photo-marquee-track { animation:none!important; }
   .photo-marquee-lane { overflow-x:auto; }
 }
+
+
+/* Secondary product surfaces share the paper / ink / vermilion system. */
+.hero-photo { background-image:url("./clubImage/a.png"); }
+.bg-primary { background-color:var(--accent)!important; }
+.bg-primary\/10,.bg-primary\/15,.bg-accent\/10 { background-color:rgba(227,79,43,.09)!important; }
+.border-primary\/30,.border-primary\/40 { border-color:rgba(227,79,43,.32)!important; }
+.text-primary { color:var(--accent)!important; }
+.bg-\\[\\#0d1b14\\],.bg-\\[\\#0b1811\\],.bg-\\[\\#171b18\\],.bg-\\[\\#1b201c\\],.bg-\\[\\#202420\\],.bg-\\[\\#232323\\] { background-color:#e7e2d8!important; }
+.auth-page-motion { background:var(--paper)!important; color:var(--ink); }
+.auth-page-motion::before { border-color:rgba(227,79,43,.12); box-shadow:0 0 0 42px rgba(227,79,43,.025),0 0 0 86px rgba(227,79,43,.018); }
+.auth-card-motion { border:1px solid var(--line)!important; border-radius:2px!important; background:#f8f6f0!important; box-shadow:none!important; }
+.auth-brand-motion { background:var(--accent)!important; color:white!important; }
+.auth-brand-motion .bg-\\[\\#0b160f\\] { background:white!important; color:var(--accent)!important; }
+.auth-brand-motion .text-\\[\\#0b160f\\] { color:white!important; }
+.auth-form-panel { background:#f8f6f0!important; color:var(--ink)!important; }
+.auth-form-panel .text-white,.auth-form-panel .text-white\/80,.auth-form-panel .text-white\/75,.auth-form-panel .text-white\/60 { color:var(--ink)!important; }
+.auth-form-panel .text-white\/45,.auth-form-panel .text-white\/35 { color:var(--muted)!important; }
+.auth-form-panel input:not([type=checkbox]) { background:#fffdf8!important; color:var(--ink)!important; border-color:#c9c4b9!important; }
+.auth-form-panel button { color:var(--ink); }
+.auth-form-panel .btn-primary { color:white!important; }
+.profile-page,.runs-page,.admin-dashboard { color:var(--ink); }
+.profile-page h1,.profile-page h2,.profile-page h3,.runs-page h1,.runs-page h2,.admin-dashboard h1,.admin-dashboard h2,.admin-dashboard h3 { font-family:var(--display); font-weight:800; text-transform:uppercase; letter-spacing:-.02em; }
+.profile-page section,.runs-page article,.admin-dashboard article,.admin-dashboard .card { border-color:var(--line)!important; }
+.profile-page .bg-\\[\\#1b201c\\],.runs-page .bg-\\[\\#202420\\],.admin-dashboard .bg-\\[\\#202420\\],.admin-dashboard .bg-\\[\\#1b201c\\],.admin-dashboard .bg-\\[\\#171b18\\] { background:#e7e2d8!important; }
+.profile-page .text-white,.runs-page .text-white,.admin-dashboard .text-white { color:var(--ink)!important; }
+.profile-page .text-offwhite\/75,.profile-page .text-offwhite\/60,.profile-page .text-offwhite\/55,.profile-page .text-offwhite\/50,.profile-page .text-offwhite\/45,.profile-page .text-offwhite\/40,.runs-page .text-offwhite\/75,.runs-page .text-offwhite\/60,.runs-page .text-offwhite\/55,.runs-page .text-offwhite\/50,.runs-page .text-offwhite\/45,.admin-dashboard .text-offwhite\/75,.admin-dashboard .text-offwhite\/60,.admin-dashboard .text-offwhite\/55,.admin-dashboard .text-offwhite\/50,.admin-dashboard .text-offwhite\/45 { color:var(--muted)!important; }
+.profile-page input,.profile-page select,.profile-page textarea,.runs-page input,.runs-page select,.admin-dashboard input,.admin-dashboard select,.admin-dashboard textarea { background:#fffdf8!important; color:var(--ink)!important; border-color:#c9c4b9!important; }
+.admin-dashboard .border-white\/10,.admin-dashboard .border-white\/15,.admin-dashboard .border-white\/20 { border-color:var(--line)!important; }
+.admin-dashboard button:not(.btn-primary),.runs-page button:not(.btn-primary) { border-radius:2px; }
+.admin-dashboard table th { color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.admin-dashboard table td,.admin-dashboard table th { border-color:var(--line); }
+@media(max-width:767px) {
+ .auth-card-motion { border-radius:2px!important; }
+ .auth-brand-motion { min-height:220px!important; }
+ .admin-dashboard .overflow-x-auto { max-width:100%; }
+}
