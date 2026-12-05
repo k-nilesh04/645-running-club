@@ -23,7 +23,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-col gap-6 border-t border-white/35 pt-6 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-md text-sm leading-7 text-white/80 sm:text-base">A Sunday morning running club for the people of Dwarka. Three distances, one meeting point, and a reason to get out the door.</p>
             <div className="flex flex-wrap gap-3">
-              <NavLink to="/runs/register" className="btn-primary">Come run with us <span aria-hidden="true">↗</span></NavLink>
+              <NavLink to="/runs" className="btn-primary">See Sunday run details <span aria-hidden="true">↗</span></NavLink>
               <a href="#sunday-run" className="hero-secondary">Discover 645 <span aria-hidden="true">↓</span></a>
             </div>
           </div>

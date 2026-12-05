@@ -22,7 +22,7 @@ export default function About() {
           <div className="max-w-3xl space-y-5 text-sm leading-8 text-offwhite/70">
             <p>Every Sunday morning, runners gather at Dwarka Sector 19B Park to improve their fitness, meet like-minded people and build a routine that lasts. Some arrive with years of running behind them. Others are taking their first steps. Both belong here.</p>
             <p>We keep the format simple: three distance options, one shared meeting point and a community that makes it easier to come back next week.</p>
-            <p className="border-l-2 border-primary pl-5 font-display text-2xl font-bold leading-tight text-white">Make India health conscious.</p>
+            <p className="border-l-2 border-primary pl-5 font-display text-2xl font-bold leading-tight text-white">We want to make healthy movement a natural part of everyday life, starting with the neighbourhood around us.</p>
           </div>
         </div>
       </section>
@@ -38,7 +38,7 @@ export default function About() {
       <section className="section !pt-0">
         <div className="about-invite grid gap-6 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div><p className="eyebrow">There is room beside us</p><h2 className="section-title mt-3 max-w-2xl">Your first run can be this Sunday.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-offwhite/65">Meet at Dwarka Sector 19B Park at 6:15 AM. Choose 3, 5 or 10 kilometres. Start at your own pace.</p></div>
-          <NavLink to="/runs/register" className="btn-primary self-start">Run with 645 ↗</NavLink>
+          <NavLink to="/runs" className="btn-primary self-start">Run with 645 ↗</NavLink>
         </div>
       </section>
     </div>
