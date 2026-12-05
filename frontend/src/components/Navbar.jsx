@@ -71,17 +71,17 @@ export default function Navbar() {
           {primaryLinks.map(link => <NavLink key={link.to} to={link.to} end={link.end} className={navClass}>{link.label}</NavLink>)}
           {loggedIn && currentUser.role === "admin" && <NavLink to="/admin" className={navClass}>Admin</NavLink>}
         </div>
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <ThemeToggle />
           {loggedIn ? <><NavLink to="/profile" className="profile-avatar" aria-label="Open profile">{userInitial}</NavLink><button type="button" onClick={handleLogout} className="nav-utility">Log out</button></> :
             <><NavLink to="/auth" className="nav-utility">Log in</NavLink><NavLink to="/auth" className="btn-primary !px-5 !py-3 !text-[11px] uppercase">Join the club <span aria-hidden="true">↗</span></NavLink></>}
         </div>
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <ThemeToggle compact />
           <button type="button" className="mobile-menu-button grid h-10 w-10 shrink-0 place-items-center" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation"><span className="text-xl leading-none" aria-hidden="true">{menuOpen ? "×" : "≡"}</span></button>
         </div>
       </nav>
-      {menuOpen && <div id="mobile-navigation" className="mobile-menu border-t px-5 pb-5 pt-3 lg:hidden">
+      {menuOpen && <div id="mobile-navigation" className="mobile-menu border-t px-5 pb-5 pt-3 xl:hidden">
         <div className="mx-auto flex max-w-6xl flex-col">
           {primaryLinks.map(link => <NavLink key={link.to} to={link.to} end={link.end} onClick={closeMenu} className={({ isActive }) => `mobile-nav-link border-b py-3 text-sm font-semibold ${isActive ? "is-active" : ""}`}>{link.label}</NavLink>)}
           {loggedIn && currentUser.role === "admin" && <NavLink to="/admin" onClick={closeMenu} className="mobile-nav-link border-b py-3 text-sm">Admin</NavLink>}
