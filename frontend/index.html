@@ -4,20 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f1eee6" />
-    <script>(() => {
-  try {
-    const saved = localStorage.getItem("645-theme");
-    const theme = saved === "light" || saved === "dark" ? saved :
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#151a16" : "#f1eee6");
-  } catch {
-    document.documentElement.dataset.theme = "light";
-    document.documentElement.style.colorScheme = "light";
-  }
-})();</script>
+    <script>
+      // Set the initial palette before React mounts to avoid a dark-mode flash.
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.style.colorScheme = "light";
+    </script>
     <meta name="description" content="645 Run Club — a Sunday morning running community in Dwarka, New Delhi. Meet every Sunday at 6:15 AM at Sector 19B Park. Choose 3 km, 5 km or 10 km." />
     <title>645 Run Club — Sunday Miles in Dwarka</title>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
