@@ -1,7 +1,7 @@
 const discovered = import.meta.glob("../clubImage/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
 const images = Object.entries(discovered)
   // k.png is a byte-for-byte duplicate of c.png in the existing repository.
-  .filter(([path]) => !path.endsWith("/k.png"))
+  .filter(([path]) => !path.endsWith("/k.png") && !path.endsWith("/a.png"))
   .sort(([left], [right]) => left.localeCompare(right))
   .map(([, src]) => src);
 
