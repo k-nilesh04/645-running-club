@@ -624,7 +624,7 @@ iframe { display:block; }
   --club-surface: #e7e2d8;
   --club-surface-raised: #faf8f2;
   --club-accent: #e44f2b;
-  --club-accent-soft: #f5c0ad;
+  --club-accent-soft: #f5c0ad;\n  --club-green: #e44f2b;\n  --club-green-soft: #f5c0ad;
   --club-ink: #1d211d;
   --club-white: #1d211d;
   --club-muted: #6e7069;
@@ -731,7 +731,7 @@ body { color:var(--club-ink); background:var(--club-bg); }
 .site-footer .eyebrow { color:#f07855!important; }
 .site-footer .text-\[\#a9e66e\], .site-footer .text-\[\#b9ed89\] { color:#f07855!important; }
 .about-cover { position:relative; overflow:hidden; background:#1d211d; }
-.about-cover::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,20,17,.92),rgba(15,20,17,.55)),url("/src/clubImage/b.png") center 45%/cover; opacity:.9; }
+.about-cover::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,20,17,.92),rgba(15,20,17,.55)),var(--about-image) center 45%/cover; opacity:.9; }
 .about-title { color:#fff8ee; font-size:clamp(3.5rem,8vw,8rem); line-height:.86; letter-spacing:-.075em; }
 .about-title span { color:#f07855; }
 .about-manifesto { background:#e7e2d8; border-block:1px solid var(--club-line); }
@@ -799,4 +799,41 @@ section[id] { scroll-margin-top:6rem; }
 }
 @media(prefers-reduced-motion:reduce) {
  .photo-marquee-track { animation:none!important; transform:none!important; }
+}
+
+.gallery-editorial-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
+.gallery-photo { position:relative; min-width:0; overflow:hidden; background:#ded8cc; border:1px solid var(--club-line); }
+.gallery-photo img { display:block; width:100%; height:100%; min-height:220px; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+.gallery-photo:hover img { transform:scale(1.035); filter:saturate(1.05); }
+.gallery-photo figcaption { position:absolute; left:0; right:0; bottom:0; display:flex; gap:.35rem; padding:2rem 1rem .8rem; background:linear-gradient(transparent,rgba(15,19,16,.65)); color:#fff8ee; font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.gallery-photo--lead { grid-column:span 7; grid-row:span 2; min-height:540px; }
+.gallery-photo--lead img { min-height:540px; }
+.gallery-photo--tall { grid-column:span 5; min-height:264px; }
+.gallery-photo--wide { grid-column:span 6; min-height:310px; }
+.gallery-photo--small { grid-column:span 3; min-height:250px; }
+.gallery-photo--small img,.gallery-photo--wide img,.gallery-photo--tall img { min-height:inherit; }
+.profile-page h1, .run-registration h1, .membership-page h1, .admin-dashboard h1 { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.045em; }
+.profile-page article, .profile-page .card, .run-registration article, .membership-page .card { border-radius:2px!important; }
+.profile-page .bg-\\[\\#171b18\\], .profile-page .bg-\\[\\#202420\\] { background:var(--club-surface-raised)!important; }
+.run-registration article { background:var(--club-surface-raised)!important; border:1px solid var(--club-line)!important; }
+.run-registration .text-offwhite\\/55, .run-registration .text-offwhite\\/45 { color:#6e7069; }
+.admin-dashboard nav button { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
+.admin-dashboard nav button[aria-current="page"] { border-color:var(--club-accent)!important; }
+.admin-dashboard .bg-\\[\\#1b201c\\], .admin-dashboard .bg-\\[\\#202420\\], .admin-dashboard .bg-\\[\\#171b18\\] { background:var(--club-surface-raised)!important; }
+.admin-dashboard .text-primary { color:var(--club-accent)!important; }
+.admin-dashboard .border-white\\/10, .admin-dashboard .border-white\\/15 { border-color:var(--club-line)!important; }
+.membership-page .text-white { color:var(--club-ink)!important; }
+.membership-page .text-offwhite\\/70, .membership-page .text-offwhite\\/60 { color:#61645d!important; }
+.membership-page .border-white\\/10 { border-color:var(--club-line)!important; }
+.membership-page .bg-dark { background:var(--club-surface-raised)!important; }
+.auth-form-panel .rounded-xl, .auth-form-panel .rounded-lg { border-radius:2px!important; }
+.auth-form-panel input, .auth-form-panel button { border-radius:2px!important; }
+[class*="text-[#a9e66e]"], [class*="text-[#b9ed89]"] { color:var(--club-accent)!important; }
+@media(max-width:767px) {
+ .gallery-editorial-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .gallery-photo--lead { grid-column:span 2; grid-row:auto; min-height:320px; }
+ .gallery-photo--lead img { min-height:320px; }
+ .gallery-photo--tall { grid-column:span 1; min-height:220px; }
+ .gallery-photo--wide { grid-column:span 2; min-height:220px; }
+ .gallery-photo--small { grid-column:span 1; min-height:190px; }
 }
