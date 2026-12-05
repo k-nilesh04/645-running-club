@@ -716,3 +716,87 @@ section[id] { scroll-margin-top:6rem; }
 @media(prefers-reduced-motion:reduce) {
  .hero-shell *, .distance-card, .value-card { animation:none!important; transition:none!important; }
 }
+
+/* Final contrast pass: preserve dark feature surfaces while keeping editorial pages readable. */
+body { color:var(--club-ink); background:var(--club-bg); }
+.text-white { color:var(--club-ink); }
+.section .text-white { color:var(--club-ink); }
+.hero-shell .text-white, .site-footer .text-white, .stats-panel .text-white,
+.benefits-panel .text-white, .about-cover .text-white,
+.auth-page-motion .text-white { color:#fff8ee!important; }
+.hero-shell .hero-plan-card .text-white { color:#fff8ee!important; }
+.stats-panel .section-title { color:#fff8ee!important; }
+.benefits-panel .section-title { color:#fff8ee!important; }
+.site-footer .text-white { color:#f1eee6!important; }
+.site-footer .eyebrow { color:#f07855!important; }
+.site-footer .text-\[\#a9e66e\], .site-footer .text-\[\#b9ed89\] { color:#f07855!important; }
+.about-cover { position:relative; overflow:hidden; background:#1d211d; }
+.about-cover::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,20,17,.92),rgba(15,20,17,.55)),url("/src/clubImage/b.png") center 45%/cover; opacity:.9; }
+.about-title { color:#fff8ee; font-size:clamp(3.5rem,8vw,8rem); line-height:.86; letter-spacing:-.075em; }
+.about-title span { color:#f07855; }
+.about-manifesto { background:#e7e2d8; border-block:1px solid var(--club-line); }
+.about-list-row { display:flex; align-items:baseline; gap:1.2rem; border-top:1px solid var(--club-line); padding:1rem 0; font-size:.875rem; color:var(--club-ink); }
+.about-list-row span { color:var(--club-accent); font:700 .72rem/1 "Barlow Condensed",sans-serif; letter-spacing:.12em; }
+.about-invite { border-block:1px solid var(--club-line); background:var(--club-surface); }
+.about-invite .section-title { color:var(--club-ink); }
+.ritual-strip { border-block:1px solid var(--club-line); }
+.ritual-item { border-right:1px solid var(--club-line); }
+.ritual-item:last-child { border-right:0; }
+.distance-editorial { border:1px solid var(--club-line); border-right:0; background:#e9e4da; color:var(--club-ink); transition:background .25s ease, transform .25s ease; }
+.distance-editorial:last-child { border-right:1px solid var(--club-line); }
+.distance-editorial:hover { position:relative; z-index:1; transform:translateY(-5px); }
+.distance-editorial .text-primary { color:var(--club-accent)!important; }
+.distance-middle { background:var(--club-accent); color:#fff8ee; }
+.distance-middle .text-primary { color:#fff8ee!important; }
+.distance-long { background:#d9dfd2; }
+.community-story .section-title { max-width:13ch; }
+.value-editorial { color:var(--club-ink); }
+.photo-gallery-section h2 { color:var(--club-ink); }
+.photo-gallery-section .text-white { color:var(--club-ink)!important; }
+.photo-gallery-section .text-\[\#a9e66e\] { color:var(--club-accent)!important; }
+.faq-list { width:100%; }
+.faq-trigger { min-height:64px; color:var(--club-ink); }
+.faq-trigger:hover { color:var(--club-accent); }
+.faq-symbol { color:var(--club-accent); }
+.final-invitation { background:var(--club-ink); color:#f1eee6; }
+.final-invitation .eyebrow, .final-invitation h2 span { color:#f07855; }
+.final-invitation h2 { color:#fff8ee; }
+.final-invitation p { color:rgba(241,238,230,.72); }
+.final-secondary { display:inline-flex; align-items:center; padding:.85rem 1.2rem; border:1px solid rgba(241,238,230,.4); color:#fff8ee; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.final-secondary:hover { border-color:#f07855; color:#f07855; }
+.final-meta { color:rgba(241,238,230,.58); }
+.member-editorial { background:transparent; }
+.member-empty { border-block:1px solid var(--club-line); }
+.site-header .text-white { color:var(--club-ink)!important; }
+.site-header .text-\[\#b9ed89\] { color:var(--club-accent)!important; }
+.mobile-menu { background:var(--club-bg); border-color:var(--club-line)!important; }
+.mobile-menu a, .mobile-menu button { color:var(--club-ink)!important; }
+.mobile-menu .text-\[\#b9ed89\] { color:var(--club-accent)!important; }
+.auth-page-motion { background:#1d211d!important; color:#fff8ee; }
+.auth-card-motion { background:#252b26!important; border-color:rgba(241,238,230,.18)!important; border-radius:2px!important; box-shadow:0 25px 70px rgba(0,0,0,.24)!important; }
+.auth-mascot-stage { background:var(--club-accent)!important; color:#fff8ee!important; }
+.auth-mascot-stage .bg-\[\#0b160f\] { background:#1d211d!important; }
+.auth-mascot-stage .text-\[\#a9e66e\] { color:#f07855!important; }
+.auth-form-panel { background:#252b26; }
+.auth-form-panel .text-\[\#a9e66e\], .auth-form-panel .text-\[\#c8eda8\],
+.auth-form-panel .text-\[\#d0f2b0\] { color:#f07855!important; }
+.auth-form-panel .bg-\[\#a9e66e\] { background:#f07855!important; }
+.auth-form-panel .border-\[\#a9e66e\]\/60 { border-color:rgba(240,120,85,.6)!important; }
+.auth-form-panel .focus\:border-\[\#a9e66e\]:focus { border-color:#f07855!important; }
+input, select, textarea { accent-color:var(--club-accent); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radius:2px; }
+.admin-dashboard, .admin-dashboard * { border-radius:2px; }
+.admin-dashboard article, .admin-dashboard form, .admin-dashboard aside { background:var(--club-surface-raised)!important; border-color:var(--club-line)!important; }
+.admin-dashboard .text-white { color:var(--club-ink)!important; }
+.admin-dashboard .bg-primary { color:#fff8ee!important; }
+.run-registration article { border-radius:2px; }
+section[id] { scroll-margin-top:6rem; }
+@media(max-width:767px) {
+ .distance-editorial { border-right:1px solid var(--club-line); border-bottom:0; min-height:280px; }
+ .distance-editorial:last-child { border-bottom:1px solid var(--club-line); }
+ .about-title { font-size:clamp(3rem,15vw,5rem); }
+ .about-invite { padding:1.5rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .photo-marquee-track { animation:none!important; transform:none!important; }
+}
