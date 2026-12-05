@@ -32,7 +32,7 @@ export default function About() {
           <div><p className="eyebrow">Our mission</p><h2 className="section-title mt-3">What we practise, every week.</h2><ul className="mt-7">{mission.map((item,i)=><li key={item} className="about-list-row"><span>0{i+1}</span>{item}</li>)}</ul></div>
         </div>
       </section>
-      <section className="section">
+      <section className="section !py-8">
         <PhotoGallery />
       </section>
       <section className="section !pt-0">
