@@ -1461,3 +1461,50 @@ h1, h2, h3, h4,
   font-size: .7rem;
   letter-spacing: .14em !important;
 }
+
+
+/* Compact moving photo gallery shared by Home and Our Story. */
+.photo-gallery-section .photo-gallery-heading { margin-bottom: clamp(.85rem, 2vw, 1.35rem); }
+.photo-gallery-section .photo-marquee {
+  gap: 9px;
+  padding: 0 0 3px;
+}
+.photo-gallery-section .photo-marquee-track { gap: 9px; }
+.photo-gallery-section .photo-marquee-item {
+  width: clamp(170px, 21vw, 260px);
+  height: clamp(112px, 14vw, 168px);
+  border-radius: 12px;
+}
+.photo-gallery-section .photo-marquee-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-gallery-section .photo-marquee-item figcaption {
+  padding: 1.4rem .7rem .55rem;
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+.photo-gallery-section .photo-marquee.is-paused .photo-marquee-track,
+.photo-gallery-section .photo-marquee:hover .photo-marquee-track,
+.photo-gallery-section .photo-marquee:focus-within .photo-marquee-track {
+  animation-play-state: paused;
+}
+@media (max-width: 639px) {
+  .photo-gallery-section .photo-gallery-heading { margin-bottom: .8rem; }
+  .photo-gallery-section .photo-marquee { gap: 7px; }
+  .photo-gallery-section .photo-marquee-track { gap: 7px; }
+  .photo-gallery-section .photo-marquee-item {
+    width: min(58vw, 205px);
+    height: 112px;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery-section .photo-marquee-track,
+  .photo-gallery-section .photo-marquee-right .photo-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
