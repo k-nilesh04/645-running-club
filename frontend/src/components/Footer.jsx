@@ -25,7 +25,7 @@ export default function Footer() {
           <p className="eyebrow">Save your Sunday</p>
           <p className="mt-4 font-display text-3xl font-bold text-white">06:15 AM<span className="text-primary">.</span></p>
           <p className="mt-2 text-sm text-white/65">Dwarka Sector 19B Park</p>
-          <p className="mt-5 border-t border-white/15 pt-4 text-xs uppercase tracking-[.16em] text-white/50">3 KM · 5 KM · 10 KM</p>
+          <p className="footer-distance-line mt-5 border-t border-white/15 pt-4 text-xs uppercase tracking-[.16em] text-white/50">3 KM · 5 KM · 10 KM</p>
         </div>
       </div>
       <div className="border-t border-white/15"><div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-14"><p>© {new Date().getFullYear()} 645 Run Club</p><div className="flex flex-wrap gap-x-5 gap-y-2"><NavLink to="/privacy" className="hover:text-primary">Privacy</NavLink><NavLink to="/terms" className="hover:text-primary">Terms</NavLink><p>Move together. Feel better. Keep showing up.</p></div></div></div>
