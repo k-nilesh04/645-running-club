@@ -1,28 +1,15 @@
-import React from 'react'
-import SubscriptionCard from '../components/SubscriptionCard'
+import SubscriptionCard from "../components/SubscriptionCard";
 
-const JoinClub = () => {
-  return (
-    <div>
-      <section id="subscribe" className="section">
-        <div className="text-center mb-10">
-          <h2 className="section-title">Become a Premium Runner</h2>
-          <p className="text-offwhite/60">Support our mission and receive exclusive club merchandise.</p>
-        </div>
-        <SubscriptionCard />
-      </section>
-      
-      <section className="section text-center">
-        <div className="card bg-primary/10 border-primary/30 max-w-2xl mx-auto">
-          <h3 className="font-display text-2xl font-bold text-white mb-2">Ready to Transform Yourself?</h3>
-          <p className="text-offwhite/70 mb-6">Join the Sunday Run!</p>
-          <a href="#subscribe" className="btn-primary">
-            Become a Member
-          </a>
-        </div>
-      </section>
-    </div>
-  )
-}
+const JoinClub = () => (
+  <div className="membership-page">
+    <section id="subscribe" className="section">
+      <div className="membership-heading mb-12 grid gap-6 border-b border-[var(--club-line)] pb-9 lg:grid-cols-[1fr_.65fr] lg:items-end">
+        <div><p className="eyebrow">Support the community</p><h1 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-[.9] tracking-[-.06em] sm:text-7xl">Make room<br />for <span className="text-primary">more.</span></h1></div>
+        <p className="max-w-lg text-sm leading-7 text-offwhite/65">Sunday runs are open to everyone. Membership is an optional way to support the club and access the benefits shown below. Review the current plan details before payment.</p>
+      </div>
+      <SubscriptionCard />
+    </section>
+  </div>
+);
 
-export default JoinClub
+export default JoinClub;
