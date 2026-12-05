@@ -6,9 +6,9 @@ export default function NotFound() {
       <p className="font-display text-6xl font-extrabold text-primary mb-4">404</p>
       <h1 className="font-display text-2xl font-bold text-white mb-2">Looks like you took a wrong turn.</h1>
       <p className="text-offwhite/60 mb-8">This route doesn't exist, but the Sunday run does.</p>
-      <Link to="/" className="btn-primary">
+      <div className="flex flex-wrap justify-center gap-3"><Link to="/runs" className="btn-outline">Sunday run details</Link><Link to="/faq" className="btn-outline">Read the FAQs</Link><Link to="/" className="btn-primary">
         Back to Home
-      </Link>
+      </Link></div>
     </div>
   );
 }
