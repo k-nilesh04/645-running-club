@@ -1,7 +1,7 @@
 
 .run-chat {
   position:fixed;
-  z-index:1000;
+  z-index:60;
   right:max(1.25rem,env(safe-area-inset-right));
   bottom:max(1.25rem,env(safe-area-inset-bottom));
   color:var(--chat-text);
