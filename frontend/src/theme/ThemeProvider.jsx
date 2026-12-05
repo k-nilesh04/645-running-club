@@ -1,32 +1,29 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 const ThemeContext = createContext(null);
-const STORAGE_KEY = "645-theme";
 
 function readTheme() {
-  if (typeof window === "undefined") return "light";
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-  } catch { /* Fall back to the operating-system preference when storage is unavailable. */ }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Every fresh website visit starts in light mode, regardless of the
+  // previous session's toggle or the operating system's color preference.
+  return "light";
 }
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(readTheme);
 
-  // Apply the persisted theme on first render as well as on user toggles.
-  // Without this, React could report "dark" while the document still used light CSS tokens.
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#151a16" : "#f1eee6");
   }, [theme]);
 
   const applyTheme = useCallback(nextTheme => {
     const value = nextTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = value;
     document.documentElement.style.colorScheme = value;
-    try { window.localStorage.setItem(STORAGE_KEY, value); } catch { /* The in-memory theme still works when storage is blocked. */ }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", value === "dark" ? "#151a16" : "#f1eee6");
     setTheme(value);
   }, []);
   const toggleTheme = useCallback(() => applyTheme(theme === "light" ? "dark" : "light"), [applyTheme, theme]);
