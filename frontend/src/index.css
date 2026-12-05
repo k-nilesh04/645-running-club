@@ -625,7 +625,8 @@ iframe { display:block; }
   --club-surface-raised: #faf8f2;
   --club-accent: #e44f2b;
   --club-accent-soft: #f5c0ad;
-  --club-green: #e44f2b;\n  --club-green-soft: #f5c0ad;
+  --club-green: #e44f2b;
+  --club-green-soft: #f5c0ad;
   --club-ink: #1d211d;
   --club-white: #1d211d;
   --club-muted: #6e7069;
