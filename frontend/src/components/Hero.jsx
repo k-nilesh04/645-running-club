@@ -1,13 +1,14 @@
 import { NavLink } from "react-router-dom";
+import heroPhoto from "../clubImage/a.png";
 
 export default function Hero() {
   return (
     <section className="hero-shell relative isolate overflow-hidden">
-      <div className="hero-photo absolute inset-0 -z-20" aria-hidden="true" />
+      <div className="hero-photo absolute inset-0 -z-20" style={{ backgroundImage: `url("${heroPhoto}")` }} aria-hidden="true" />
       <div className="hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
       <div className="hero-edition absolute left-5 top-7 z-10 hidden sm:block lg:left-10">
         <span className="block text-[10px] font-bold uppercase tracking-[.28em] text-white/65">Independent running community</span>
-        <span className="mt-2 block text-xs uppercase tracking-[.16em] text-white/45">Dwarka · New Delhi / Est. 6:45</span>
+        <span className="mt-2 block text-xs uppercase tracking-[.16em] text-white/45">Dwarka · New Delhi / Sunday edition</span>
       </div>
       <div className="mx-auto grid min-h-[690px] max-w-[1440px] items-end gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pb-20 lg:grid-cols-[1fr_320px] lg:px-14">
         <div className="max-w-5xl">
