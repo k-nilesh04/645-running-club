@@ -71,7 +71,7 @@ export default function Home() {
           <div className="distance-editorial-grid grid gap-0 lg:grid-cols-3">
             {distances.map((run, index) => <article key={run.value} className={`distance-editorial ${run.className} group relative flex min-h-[330px] flex-col justify-between p-6 sm:p-8`}>
               <div className="flex items-start justify-between gap-4"><span className="font-display text-7xl font-black leading-none tracking-[-.08em] sm:text-8xl">{run.value}<span className="ml-1 text-xl">{run.label}</span></span><span className="mt-2 text-[9px] font-bold uppercase tracking-[.17em]">{run.level}</span></div>
-              <div><p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] opacity-65">0{index + 1} / 03</p><h3 className="font-display text-2xl font-bold">{run.title}</h3><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{run.note}</p><NavLink to="/runs/register" className="mt-7 inline-flex items-center gap-3 border-t border-current/25 pt-4 text-[10px] font-bold uppercase tracking-[.17em]">Choose this distance <span aria-hidden="true">↗</span></NavLink></div>
+              <div><p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] opacity-65">0{index + 1} / 03</p><h3 className="font-display text-2xl font-bold">{run.title}</h3><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{run.note}</p><NavLink to="/runs" className="mt-7 inline-flex items-center gap-3 border-t border-current/25 pt-4 text-[10px] font-bold uppercase tracking-[.17em]">Choose this distance <span aria-hidden="true">↗</span></NavLink></div>
             </article>)}
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function Home() {
       <section className="final-invitation mx-5 mb-16 sm:mx-8 lg:mx-14">
         <div className="grid gap-8 p-7 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div><p className="eyebrow">Next Sunday is closer than you think</p><h2 className="mt-4 max-w-4xl font-display text-4xl font-black uppercase leading-[.9] tracking-[-.06em] sm:text-6xl">Your next Sunday<br />starts <span>here.</span></h2><p className="mt-5 max-w-lg text-sm leading-7">Meet us at Dwarka Sector 19B Park. Bring water, wear what feels comfortable, and bring yourself.</p></div>
-          <div className="flex flex-wrap gap-3"><NavLink to="/runs/register" className="btn-primary">Join the next run ↗</NavLink><NavLink to="/about" className="final-secondary">Our story</NavLink></div>
+          <div className="flex flex-wrap gap-3"><NavLink to="/runs" className="btn-primary">Join the next run ↗</NavLink><NavLink to="/about" className="final-secondary">Our story</NavLink></div>
         </div>
         <div className="final-meta flex flex-wrap justify-between gap-2 border-t border-white/20 px-7 py-4 text-[10px] font-bold uppercase tracking-[.18em] sm:px-12"><span>Every Sunday · 6:15 AM</span><span>Dwarka, New Delhi · 645 Run Club</span></div>
       </section>
