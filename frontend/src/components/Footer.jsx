@@ -4,7 +4,9 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "Our story" },
   { to: "/members", label: "Members" },
-  { to: "/runs/register", label: "Sunday runs" },
+  { to: "/runs", label: "Sunday runs" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/join", label: "Membership" },
 ];
 
 export default function Footer() {
@@ -27,7 +29,7 @@ export default function Footer() {
           <p className="mt-5 border-t border-white/15 pt-4 text-xs uppercase tracking-[.16em] text-white/50">3 KM · 5 KM · 10 KM</p>
         </div>
       </div>
-      <div className="border-t border-white/15"><div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-14"><p>© {new Date().getFullYear()} 645 Run Club</p><p>Move together. Feel better. Keep showing up.</p></div></div>
+      <div className="border-t border-white/15"><div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-14"><p>© {new Date().getFullYear()} 645 Run Club</p><div className="flex flex-wrap gap-x-5 gap-y-2"><NavLink to="/privacy" className="hover:text-primary">Privacy</NavLink><NavLink to="/terms" className="hover:text-primary">Terms</NavLink><p>Move together. Feel better. Keep showing up.</p></div></div></div>
     </footer>
   );
 }
