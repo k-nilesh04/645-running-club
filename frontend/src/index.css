@@ -1399,3 +1399,20 @@ select option { color: var(--club-readable-text); background: var(--club-input);
   .membership-benefit-card { transition:none; }
   .membership-benefit-card:hover { transform:none; }
 }
+
+
+/* Site-wide heading readability: use the wider body typeface and ease
+   the compressed tracking used by the condensed display font. */
+h1, h2, h3, h4,
+.section-title,
+.membership-display,
+.membership-section-title,
+.membership-last-call h2,
+.hero-title {
+  font-family: "DM Sans", sans-serif !important;
+  letter-spacing: .005em !important;
+  line-height: 1.12;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
