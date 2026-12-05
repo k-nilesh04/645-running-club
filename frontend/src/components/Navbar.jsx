@@ -52,13 +52,13 @@ export default function Navbar() {
   };
 
   const navClass = ({ isActive }) =>
-    `nav-link whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all xl:text-sm ${isActive ? "is-active" : ""}`;
+    `nav-link whitespace-nowrap px-3 py-2 text-[11px] font-bold uppercase tracking-[.12em] transition-all xl:text-xs ${isActive ? "is-active" : ""}`;
 
   return (
     <header className={`site-header sticky top-0 z-50 border-b transition-all duration-300 ${scrolled ? "site-header-scrolled" : ""}`}>
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-7 lg:gap-6 lg:px-10">
         <NavLink to="/" onClick={closeMenu} className="flex shrink-0 items-center gap-3" aria-label="645 Run Club home">
-          <span className="brand-mark grid h-11 w-11 place-items-center rounded-2xl font-display text-lg font-black tracking-tighter">645</span>
+          <span className="brand-mark grid h-11 w-11 place-items-center font-display text-lg font-black tracking-tighter">645</span>
           <span className="leading-tight"><span className="block font-display text-sm font-bold tracking-wide text-white">RUN CLUB</span><span className="mt-1 block text-[9px] font-medium uppercase tracking-[.2em] text-white/45">Dwarka · Delhi</span></span>
         </NavLink>
 
@@ -76,7 +76,7 @@ export default function Navbar() {
           ) : (
             <>
               <NavLink to="/auth" className="text-xs font-semibold text-white/65 transition hover:text-white lg:text-sm">Log in</NavLink>
-              <NavLink to="/auth" className="btn-primary !px-5 !py-2.5 !text-xs">Join the club <span aria-hidden="true">↗</span></NavLink>
+              <NavLink to="/auth" className="btn-primary !px-5 !py-3 !text-[11px] uppercase !tracking-[.12em]">Join the club <span aria-hidden="true">↗</span></NavLink>
             </>
           )}
         </div>
