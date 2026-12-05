@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 const ThemeContext = createContext(null);
 const STORAGE_KEY = "645-theme";
@@ -14,6 +14,14 @@ function readTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(readTheme);
+
+  // Apply the persisted theme on first render as well as on user toggles.
+  // Without this, React could report "dark" while the document still used light CSS tokens.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
   const applyTheme = useCallback(nextTheme => {
     const value = nextTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = value;
