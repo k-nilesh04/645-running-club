@@ -141,7 +141,7 @@ export default function SubscriptionCard() {
           email: storedUser().email || "",
         },
         theme: {
-          color: "#0F9D58",
+          color: "#E44F2B",
         },
       });
 
