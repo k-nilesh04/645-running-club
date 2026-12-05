@@ -1,40 +1,21 @@
 import { useState } from "react";
 
 const faqs = [
-  {
-    q: "Where do we meet every Sunday?",
-    a: "We meet at Dwarka Sector 19B Park at 6:15 AM. Look for the group in blue 645 Run Club tees.",
-  },
-  {
-    q: "Do I need running experience to join?",
-    a: "Not at all. We have 3 km, 5 km, and 10 km routes each week, so runners of every level can join in.",
-  },
-  {
-    q: "What do I get with the premium subscription?",
-    a: "Priority registration, fitness tracking, weekly events, and club swags: a running t-shirt, wrist band, and many more.",
-  },
-  {
-    q: "Is there a free way to participate?",
-    a: "Yes! Showing up for the Sunday run is always free. The Rs 99/month plan is optional and unlocks swags and extra perks.",
-  },
+  { q: "Where do we meet every Sunday?", a: "We meet at Dwarka Sector 19B Park at 6:15 AM. Look for the 645 Run Club group when you arrive." },
+  { q: "Do I need running experience to join?", a: "Not at all. Choose 3 KM, 5 KM or 10 KM according to your comfort. Walking and taking breaks are welcome." },
+  { q: "What should I bring?", a: "Wear comfortable running shoes and clothes, bring water, and arrive a little early so you can meet the group." },
+  { q: "Is there a free way to participate?", a: "Yes. The weekly Sunday run is open to everyone. Optional premium membership is separate from joining a run." },
+  { q: "How do I register for a run?", a: "Create an account, then visit Sunday runs to see upcoming meetups and register." },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
-
-  const toggle = (index) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
-    <div className="max-w-3xl mx-auto space-y-3">
+    <div className="faq-list">
       {faqs.map((item, index) => (
-        <div key={item.q} className="card cursor-pointer" onClick={() => toggle(index)}>
-          <div className="flex items-center justify-between gap-4">
-            <p className="font-display font-medium text-white">{item.q}</p>
-            <span className="text-primary text-xl">{openIndex === index ? "-" : "+"}</span>
-          </div>
-          {openIndex === index && <p className="text-sm text-offwhite/70 mt-3">{item.a}</p>}
+        <div key={item.q} className="faq-item">
+          <h3><button type="button" className="faq-trigger" aria-expanded={openIndex === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenIndex((current) => current === index ? null : index)}><span><span className="mr-4 font-display text-sm text-[#e34f2b]">0{index + 1}</span>{item.q}</span><span aria-hidden="true" className="font-display text-2xl">{openIndex === index ? "−" : "+"}</span></button></h3>
+          {openIndex === index && <p id={`faq-answer-${index}`} className="faq-answer">{item.a}</p>}
         </div>
       ))}
     </div>
