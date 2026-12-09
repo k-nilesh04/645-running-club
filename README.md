@@ -6,16 +6,6 @@
 </p>
 
 <p align="center">
-  <a href="https://645-running-club.vercel.app" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Website-Visit%20645%20Run%20Club-111827?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Visit the 645 Run Club website" />
-  </a>
-  &nbsp;
-  <a href="https://instagram.com/645_runclub" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Instagram-Follow%20Us-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" alt="Follow 645 Run Club on Instagram" />
-  </a>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=20232A" alt="React 18" />
   <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-5-000000?style=flat&logo=express&logoColor=white" alt="Express 5" />
@@ -32,7 +22,6 @@
 The platform brings the club's public website, run discovery and registration, membership workflows, and administration tools into one place. It is designed to make it easier for people to discover the community and for organisers to manage its day-to-day activities.
 
 - **Live application:** [645-running-club.vercel.app](https://645-running-club.vercel.app)
-- **Community:** [@645_runclub on Instagram](https://instagram.com/645_runclub)
 - **Repository:** [k-nilesh04/645-running-club](https://github.com/k-nilesh04/645-running-club)
 
 ## Features
