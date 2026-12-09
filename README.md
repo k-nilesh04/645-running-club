@@ -6,8 +6,13 @@
 </p>
 
 <p align="center">
-  <a href="https://645-running-club.vercel.app"><img src="https://img.shields.io/badge/Live%20Website-Visit%20Site-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit the live website" /></a>
-  <a href="https://instagram.com/645_runclub"><img src="https://img.shields.io/badge/Instagram-Follow%20the%20Club-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Follow 645 Run Club on Instagram" /></a>
+  <a href="https://645-running-club.vercel.app" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Website-Visit%20645%20Run%20Club-111827?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Visit the 645 Run Club website" />
+  </a>
+  &nbsp;
+  <a href="https://instagram.com/645_runclub" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Instagram-Follow%20Us-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" alt="Follow 645 Run Club on Instagram" />
+  </a>
 </p>
 
 <p align="center">
